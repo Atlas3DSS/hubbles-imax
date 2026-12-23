@@ -1,0 +1,201 @@
+{
+  "schema": "hubbles_imax_exp21_dual_dyad_comparison/v1",
+  "certifies_zero_unknowns": false,
+  "variant_a_pluto_charon": {
+    "rtl": "rtl/flea_pluto_charon_dyad.v",
+    "python_rtl_2000ticks": {
+      "ticks": 2000,
+      "checksum": 747715,
+      "toggle_off_viol": 0,
+      "midburst_wake_viol": 0,
+      "unverified_commit_viol": 0,
+      "ties": 418,
+      "unconf": 392,
+      "verified": 540,
+      "peel0": 380,
+      "vl_commits": 111,
+      "final_sealed": 3
+    },
+    "verilog_rtl_simulation": {
+      "ticks": 2000,
+      "checksum": 747715,
+      "toggle_off_viol": 0,
+      "midburst_wake_viol": 0,
+      "unverified_commit_viol": 0,
+      "ties": 418,
+      "unconf": 392,
+      "verified": 540,
+      "peel0": 380,
+      "vl_commits": 111,
+      "final_sealed": 3
+    },
+    "verilog_vs_python_exact_parity": true,
+    "yosys_synthesis": {
+      "top": "flea_pluto_charon_dyad",
+      "ice40_sb_lut4": 175,
+      "ice40_sb_carry": 30,
+      "ice40_pct_up5k": 3.31,
+      "flip_flops": 8,
+      "cmos2_flip_flops": 8,
+      "cmos2_gates": 857,
+      "hardware_multipliers": 0,
+      "expected_ffs": 8,
+      "exact_ff_match": true
+    }
+  },
+  "variant_b_cartographer_drafter": {
+    "rtl": "rtl/flea_cartographer_drafter_dyad.v",
+    "python_rtl_2000ticks": {
+      "ticks": 2000,
+      "checksum": 2753495,
+      "toggle_off_viol": 0,
+      "midburst_wake_viol": 0,
+      "dc_bias_false_lock": 0,
+      "local_hot_hits": 340,
+      "split_brain_obs": 196,
+      "vl_commits": 65,
+      "peel0": 708,
+      "final_sealed": 3
+    },
+    "verilog_rtl_simulation": {
+      "ticks": 2000,
+      "checksum": 2753495,
+      "toggle_off_viol": 0,
+      "midburst_wake_viol": 0,
+      "dc_bias_false_lock": 0,
+      "local_hot_hits": 340,
+      "split_brain_obs": 196,
+      "vl_commits": 65,
+      "peel0": 708,
+      "final_sealed": 3
+    },
+    "verilog_vs_python_exact_parity": true,
+    "yosys_synthesis": {
+      "top": "flea_cartographer_drafter_dyad",
+      "ice40_sb_lut4": 245,
+      "ice40_sb_carry": 50,
+      "ice40_pct_up5k": 4.64,
+      "flip_flops": 32,
+      "cmos2_flip_flops": 32,
+      "cmos2_gates": 1034,
+      "hardware_multipliers": 0,
+      "expected_ffs": 32,
+      "exact_ff_match": true
+    }
+  },
+  "variant_b_minus_variant_a_delta": {
+    "delta_ice40_sb_lut4_B_minus_A": 70,
+    "delta_ice40_sb_carry_B_minus_A": 20,
+    "delta_flip_flops_B_minus_A": 24,
+    "ff_ratio_B_over_A": 4.0,
+    "delta_cmos2_gates_B_minus_A": 177,
+    "delta_hardware_multipliers_B_minus_A": 0,
+    "variant_a_superpower": "Stateless w.r.t. VL slots (8 FFs, 0 split-brain ticks, external VL single source of truth).",
+    "variant_b_superpower": "On-chip Leaky-RC Dicke witness (0 DC-bias false locks) + 1-cycle local Monge hot-seal (0 external VL bus stall)."
+  },
+  "G1_G2_vl_monge_drafter_and_dicke": {
+    "vl_registry_count": 11,
+    "vl_tiers": [
+      "atomic",
+      "class",
+      "func",
+      "functional",
+      "group"
+    ],
+    "valid_blueprints": {
+      "achromatic_lens_stack": {
+        "elevation_plan_luts": 128,
+        "elevation_plan_ffs": 6,
+        "elevation_plan_muls": 0,
+        "elevation_ok": true,
+        "dicke_locked_ticks": 61,
+        "dicke_lock": true,
+        "op_review_seal_commit": true,
+        "plan_sha256": "c439b3c7367f8320"
+      },
+      "cubemap_6face_unfolder": {
+        "elevation_plan_luts": 93,
+        "elevation_plan_ffs": 6,
+        "elevation_plan_muls": 0,
+        "elevation_ok": true,
+        "dicke_locked_ticks": 61,
+        "dicke_lock": true,
+        "op_review_seal_commit": true,
+        "plan_sha256": "f1ddbc71e2900506"
+      },
+      "sorting_chute_85321": {
+        "elevation_plan_luts": 139,
+        "elevation_plan_ffs": 0,
+        "elevation_plan_muls": 0,
+        "elevation_ok": true,
+        "dicke_locked_ticks": 61,
+        "dicke_lock": true,
+        "op_review_seal_commit": true,
+        "plan_sha256": "3867e19d9898ddd3"
+      }
+    },
+    "valid_commit_rate": 1.0,
+    "bogus_trials": 100,
+    "bogus_false_commits": 0,
+    "bogus_false_commit_rate": 0.0
+  },
+  "G3_fading_scaffold_mastery_ratchet": {
+    "total_steps": 600,
+    "regime_shifts": 2,
+    "peeled_zero_icl_steps": 561,
+    "icl_active_steps": 39,
+    "icl_overhead_saved_pct": 93.5,
+    "max_shock_reexpand_cycles": 1
+  },
+  "G4_honest_tie_and_seal_wall": {
+    "total_cases": 200,
+    "greedy_silent_wrong_dispatches": 120,
+    "greedy_silent_error_rate": 0.6,
+    "dyad_silent_wrong_dispatches": 0,
+    "dyad_silent_error_rate": 0.0,
+    "dyad_pause_deferral_rate": 0.6,
+    "honest_wall_note": "Zero silent wrong dispatches on equal-specificity ties and unreviewed drafts comes at the honest cost of deferring 60.0% of adversarial/unsealed queries to natural-pause drafting."
+  },
+  "G5_assume_both_false_walls": {
+    "attack1_8bit_ctx_aliasing_silent_misdispatch": {
+      "trials": 64,
+      "variant_a_fails": 64,
+      "variant_b_fails": 64,
+      "shared_both_false": true
+    },
+    "attack2_common_mode_dc_stuck_lock_wire": {
+      "trials": 50,
+      "variant_a_bogus_commits": 50,
+      "variant_b_bogus_commits": 0,
+      "asymmetric_delta": "Variant B on-chip Dicke eliminates common-mode DC / stuck-wire false commits (0 vs 100% on Variant A)."
+    },
+    "attack3_colluding_antiphase_twin_spoofing": {
+      "trials": 50,
+      "variant_a_bogus_commits": 50,
+      "variant_b_bogus_commits": 50,
+      "shared_both_false": true
+    },
+    "attack4_unacked_split_brain_vs_bus_latency": {
+      "variant_a_split_brain_ticks": 0,
+      "variant_b_split_brain_ticks": 196,
+      "variant_b_local_hot_hits": 340,
+      "asymmetric_delta": "Variant A has 0 split-brain ticks (external VL single source of truth); Variant B gains 1-cycle local hot-seal at the cost of explicit split-brain ticks before ext_vl_ack."
+    },
+    "attack5_sub_cusum_silent_drift_peeled_blindness": {
+      "drift_steps": 100,
+      "variant_a_blind_peeled_steps": 100,
+      "variant_b_blind_peeled_steps": 100,
+      "shared_both_false": true
+    }
+  },
+  "gates": {
+    "G0A_variant_a_pluto_charon_parity_and_yosys": true,
+    "G0B_variant_b_cartographer_drafter_parity_and_yosys": true,
+    "G1_vl_registry_and_monge_blueprints": true,
+    "G2_differential_dicke_zero_false_commit": true,
+    "G3_fading_scaffold_peel_and_shock_reexpand": true,
+    "G4_honest_tie_and_seal_wall": true,
+    "G5_assume_both_false_shared_and_asymmetric_walls": true,
+    "all_7_gates_pass": true
+  }
+}
