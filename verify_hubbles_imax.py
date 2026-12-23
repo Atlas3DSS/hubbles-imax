@@ -22,6 +22,7 @@ EXPERIMENTS = [
     ("experiments/exp04_plinko_cascade_and_cmyk_bitmask.py", "results/exp04_plinko_cascade_and_cmyk_bitmask.json"),
     ("experiments/exp05_counterflow_nogood_relay.py", "results/exp05_counterflow_nogood_relay.json"),
     ("experiments/exp06_holographic_visor_relay_l1_l2.py", "results/exp06_holographic_visor_relay_l1_l2.json"),
+    ("experiments/exp07_dosa_knee_dials_belnap.py", "results/exp07_dosa_knee_dials_belnap.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -104,6 +105,11 @@ def verify_results():
     assert d6["certifies_zero_unknowns"] is False
     assert d6["G0_rmsnorm_zero_bleed_and_toggle_off"]["toggle_off_max_step_diff"] == 0
     assert d6["all_4_gates_pass"] is True
+
+    # exp07
+    d7 = json.loads((ROOT / EXPERIMENTS[6][1]).read_text())
+    assert d7["certifies_zero_unknowns"] is False
+    assert d7["gates"]["all_4_gates_pass"] is True
 
 
 def verify_strict_sums():

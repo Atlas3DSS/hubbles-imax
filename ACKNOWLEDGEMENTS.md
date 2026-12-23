@@ -35,3 +35,5 @@ We explicitly credit both the foundational pre-2000 discoverers of every underly
 - **K. Meng et al. (2022)** — *ROME / MEMIT*.
 - **J. Fang et al. (2024/2025)** — *AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models* (ICLR Outstanding Paper).
 - **Authors of HMNS, NullSteer, Angular Steering, and HDRAM (2024–2026)** — Geometry-aware activation-space null-space steering and spread-spectrum latent memory.
+- **Sihan Xu / SixAILab (2026)** — *LeT: Large Embedding Transformer* (Apache-2.0 core & `vMF` `MixtureHead`; `RAEv2` `CC BY-NC 4.0` explicitly excluded from Apache-2.0 builds), building on **R. A. Fisher (1953)**, **C. M. Bishop (1994)**, and **A. Banerjee et al. (2005)**.
+- **Fanxu Meng, Taosong Fang & Zhixin Pan (Dots Studio, 2026)** — *DoSA* (`arXiv:2610.13990`) & *DoSA++* (`llm-sys/flash-indexer`), building on **A. H. Land & A. G. Doig (1960)** and **R. Fagin et al. (2001)**.

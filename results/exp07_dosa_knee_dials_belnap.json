@@ -1,0 +1,283 @@
+{
+  "experiment": "exp07_dosa_knee_dials_belnap",
+  "citation": "Meng, Fang & Pan (2026) DoSA arXiv:2610.13990 & DoSA++ (llm-sys/flash-indexer); Land & Doig (1960); Moore (1966); Bloom (1970); Belnap (1977); Fagin (2001)",
+  "seed": 20261222,
+  "params": {
+    "H_heads": 16,
+    "D_head": 64,
+    "TOP_K": 64
+  },
+  "certifies_zero_unknowns": false,
+  "wall_s": 1.099,
+  "scale_knee_sweep_aligned": [
+    {
+      "N": 512,
+      "certified_ub_max_violation": 0.0,
+      "00_NEITHER_dense": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.0,
+        "flop_speedup_x": 1.0,
+        "wall_speedup_x": 1.0
+      },
+      "10_DoSA_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 150.0,
+        "flop_speedup_x": 0.64,
+        "wall_speedup_x": 0.53
+      },
+      "01_DoSApp_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 50.0,
+        "flop_speedup_x": 1.78,
+        "wall_speedup_x": 1.67
+      },
+      "11_BOTH_dual_lane": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 99.92,
+        "flop_speedup_x": 0.94,
+        "wall_speedup_x": 0.78
+      }
+    },
+    {
+      "N": 2048,
+      "certified_ub_max_violation": 0.0,
+      "00_NEITHER_dense": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.0,
+        "flop_speedup_x": 1.0,
+        "wall_speedup_x": 1.0
+      },
+      "10_DoSA_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 112.5,
+        "flop_speedup_x": 0.84,
+        "wall_speedup_x": 0.53
+      },
+      "01_DoSApp_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 12.5,
+        "flop_speedup_x": 5.33,
+        "wall_speedup_x": 3.2
+      },
+      "11_BOTH_dual_lane": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 99.93,
+        "flop_speedup_x": 0.94,
+        "wall_speedup_x": 0.63
+      }
+    },
+    {
+      "N": 8192,
+      "certified_ub_max_violation": 0.0,
+      "00_NEITHER_dense": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.0,
+        "flop_speedup_x": 1.0,
+        "wall_speedup_x": 1.0
+      },
+      "10_DoSA_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 103.12,
+        "flop_speedup_x": 0.91,
+        "wall_speedup_x": 0.57
+      },
+      "01_DoSApp_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 3.12,
+        "flop_speedup_x": 10.67,
+        "wall_speedup_x": 6.59
+      },
+      "11_BOTH_dual_lane": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 83.05,
+        "flop_speedup_x": 1.12,
+        "wall_speedup_x": 0.93
+      }
+    },
+    {
+      "N": 32768,
+      "certified_ub_max_violation": 0.0,
+      "00_NEITHER_dense": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.0,
+        "flop_speedup_x": 1.0,
+        "wall_speedup_x": 1.0
+      },
+      "10_DoSA_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.78,
+        "flop_speedup_x": 0.93,
+        "wall_speedup_x": 0.64
+      },
+      "01_DoSApp_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 0.78,
+        "flop_speedup_x": 14.22,
+        "wall_speedup_x": 4.44
+      },
+      "11_BOTH_dual_lane": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 27.09,
+        "flop_speedup_x": 3.03,
+        "wall_speedup_x": 1.96
+      }
+    },
+    {
+      "N": 65536,
+      "certified_ub_max_violation": 0.0,
+      "00_NEITHER_dense": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.0,
+        "flop_speedup_x": 1.0,
+        "wall_speedup_x": 1.0
+      },
+      "10_DoSA_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 100.39,
+        "flop_speedup_x": 0.94,
+        "wall_speedup_x": 0.52
+      },
+      "01_DoSApp_only": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 0.39,
+        "flop_speedup_x": 15.06,
+        "wall_speedup_x": 3.24
+      },
+      "11_BOTH_dual_lane": {
+        "topk_recall": 1.0,
+        "keys_full_scored_pct": 20.07,
+        "flop_speedup_x": 3.84,
+        "wall_speedup_x": 1.7
+      }
+    }
+  ],
+  "shortlist_dial_alpha_sweep_N32768": {
+    "aligned_long_ctx": [
+      {
+        "alpha": 1,
+        "shortlist_M": 64,
+        "DoSApp_only_recall": 1.0,
+        "DoSApp_only_flop_x": 15.52,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 2.76,
+        "BOTH_keys_scored_pct": 29.96
+      },
+      {
+        "alpha": 2,
+        "shortlist_M": 128,
+        "DoSApp_only_recall": 1.0,
+        "DoSApp_only_flop_x": 15.06,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 3.17,
+        "BOTH_keys_scored_pct": 25.3
+      },
+      {
+        "alpha": 4,
+        "shortlist_M": 256,
+        "DoSApp_only_recall": 1.0,
+        "DoSApp_only_flop_x": 14.22,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 3.18,
+        "BOTH_keys_scored_pct": 25.18
+      },
+      {
+        "alpha": 8,
+        "shortlist_M": 512,
+        "DoSApp_only_recall": 1.0,
+        "DoSApp_only_flop_x": 12.8,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 2.99,
+        "BOTH_keys_scored_pct": 27.15
+      },
+      {
+        "alpha": 16,
+        "shortlist_M": 1024,
+        "DoSApp_only_recall": 1.0,
+        "DoSApp_only_flop_x": 10.67,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 2.91,
+        "BOTH_keys_scored_pct": 28.1
+      }
+    ],
+    "signed_cancellation_adversarial": [
+      {
+        "alpha": 1,
+        "shortlist_M": 64,
+        "DoSApp_only_recall": 0.7812,
+        "DoSApp_only_flop_x": 15.52,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 0.94,
+        "BOTH_keys_scored_pct": 100.0
+      },
+      {
+        "alpha": 2,
+        "shortlist_M": 128,
+        "DoSApp_only_recall": 0.75,
+        "DoSApp_only_flop_x": 15.06,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 0.94,
+        "BOTH_keys_scored_pct": 100.0
+      },
+      {
+        "alpha": 4,
+        "shortlist_M": 256,
+        "DoSApp_only_recall": 0.7031,
+        "DoSApp_only_flop_x": 14.22,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 0.94,
+        "BOTH_keys_scored_pct": 100.0
+      },
+      {
+        "alpha": 8,
+        "shortlist_M": 512,
+        "DoSApp_only_recall": 0.7656,
+        "DoSApp_only_flop_x": 12.8,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 0.94,
+        "BOTH_keys_scored_pct": 100.0
+      },
+      {
+        "alpha": 16,
+        "shortlist_M": 1024,
+        "DoSApp_only_recall": 0.7344,
+        "DoSApp_only_flop_x": 10.67,
+        "DoSA_only_recall": 1.0,
+        "DoSA_only_flop_x": 0.93,
+        "BOTH_recall": 1.0,
+        "BOTH_flop_x": 0.94,
+        "BOTH_keys_scored_pct": 100.0
+      }
+    ]
+  },
+  "recommended_belnap_presets": {
+    "00_NEITHER_short_dense": "Use when N <= 1024..2048 (dense multi-head FlashAttention/GEMV beats 2-stage indexer overhead).",
+    "01_DoSApp_max_speed_aligned": "Use when N >= 8K, heads are aligned (low signed-cancellation risk), and >99% approximate recall is acceptable (alpha=4..8 -> ~10-14x FLOP cut).",
+    "10_DoSA_conservative_random_seed": "Use when 100% lossless exact recall is mandatory and no query-folding vector is available.",
+    "11_BOTH_molt_bolt_dual_lane_RECOMMENDED": "Use when N >= 4K..1M and exact 0-miss recall matters (VL/safety/lossless/signed-inversion domains): DoSA++ 1-scan tightens tau* while DoSA orthogonal residual bound catches 100% of signed-cancellation needles."
+  },
+  "gates": {
+    "G0_toggle_off_and_zero_ub_violation": true,
+    "G1_short_N512_low_overhead_knee": true,
+    "G2_large_N65k_both_exact_and_beats_dosa_only": true,
+    "G3_adversarial_signed_cancel_dosapp_fails_both_holds_100pct": true,
+    "all_4_gates_pass": true
+  }
+}
