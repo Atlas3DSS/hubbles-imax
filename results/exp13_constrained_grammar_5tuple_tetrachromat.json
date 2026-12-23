@@ -1,0 +1,131 @@
+{
+  "experiment": "exp13_constrained_grammar_5tuple_tetrachromat",
+  "certifies_zero_unknowns": false,
+  "wall_s": 2.22,
+  "G0_tetrachromat_h4_metamerism": {
+    "h4_exact_integer_roundtrip_max_err": 0,
+    "hardware_multipliers": 0,
+    "metamer_pairs_tested": 500,
+    "trichromat_3ch_separation_rate": 0.0,
+    "tetrachromat_4ch_h4_separation_rate": 1.0,
+    "h4_basis_exists_in_3D": false,
+    "h4_basis_exists_in_4D_tetrachromat": true,
+    "pass": true
+  },
+  "G1_3tuple_vs_5tuple_2potential_grammar_sweep": {
+    "p_ng_0.20": {
+      "n_trials": 800,
+      "ground_truth_solvable_rate": 1.0,
+      "arm0_unconstrained_illegal_blend_rate": 0.855,
+      "arm1_3tuple_1pot_solve_rate": 0.8512,
+      "arm1_3tuple_1pot_deadlock_rate": 0.1487,
+      "arm1_illegal_blends": 0,
+      "arm2_5tuple_2pot_solve_rate": 1.0,
+      "arm2_5tuple_2pot_deadlock_rate": 0.0,
+      "arm2_projector_shifts": 30,
+      "arm2_illegal_blends": 0,
+      "arm3_5tuple_cdcl_solve_rate": 1.0,
+      "arm3_5tuple_cdcl_deadlock_rate": 0.0,
+      "arm3_backjumps": 0,
+      "arm3_illegal_blends": 0
+    },
+    "p_ng_0.35": {
+      "n_trials": 800,
+      "ground_truth_solvable_rate": 0.995,
+      "arm0_unconstrained_illegal_blend_rate": 0.9187,
+      "arm1_3tuple_1pot_solve_rate": 0.7887,
+      "arm1_3tuple_1pot_deadlock_rate": 0.2112,
+      "arm1_illegal_blends": 0,
+      "arm2_5tuple_2pot_solve_rate": 0.9938,
+      "arm2_5tuple_2pot_deadlock_rate": 0.0063,
+      "arm2_projector_shifts": 73,
+      "arm2_illegal_blends": 0,
+      "arm3_5tuple_cdcl_solve_rate": 0.995,
+      "arm3_5tuple_cdcl_deadlock_rate": 0.005,
+      "arm3_backjumps": 1,
+      "arm3_illegal_blends": 0
+    },
+    "p_ng_0.50": {
+      "n_trials": 800,
+      "ground_truth_solvable_rate": 0.9637,
+      "arm0_unconstrained_illegal_blend_rate": 0.9113,
+      "arm1_3tuple_1pot_solve_rate": 0.7225,
+      "arm1_3tuple_1pot_deadlock_rate": 0.2775,
+      "arm1_illegal_blends": 0,
+      "arm2_5tuple_2pot_solve_rate": 0.9613,
+      "arm2_5tuple_2pot_deadlock_rate": 0.0387,
+      "arm2_projector_shifts": 139,
+      "arm2_illegal_blends": 0,
+      "arm3_5tuple_cdcl_solve_rate": 0.9637,
+      "arm3_5tuple_cdcl_deadlock_rate": 0.0362,
+      "arm3_backjumps": 2,
+      "arm3_illegal_blends": 0
+    },
+    "p_ng_0.65": {
+      "n_trials": 800,
+      "ground_truth_solvable_rate": 0.8063,
+      "arm0_unconstrained_illegal_blend_rate": 0.9425,
+      "arm1_3tuple_1pot_solve_rate": 0.55,
+      "arm1_3tuple_1pot_deadlock_rate": 0.45,
+      "arm1_illegal_blends": 0,
+      "arm2_5tuple_2pot_solve_rate": 0.785,
+      "arm2_5tuple_2pot_deadlock_rate": 0.215,
+      "arm2_projector_shifts": 174,
+      "arm2_illegal_blends": 0,
+      "arm3_5tuple_cdcl_solve_rate": 0.8063,
+      "arm3_5tuple_cdcl_deadlock_rate": 0.1938,
+      "arm3_backjumps": 17,
+      "arm3_illegal_blends": 0
+    },
+    "p_ng_0.88": {
+      "n_trials": 800,
+      "ground_truth_solvable_rate": 0.1425,
+      "arm0_unconstrained_illegal_blend_rate": 0.98,
+      "arm1_3tuple_1pot_solve_rate": 0.2288,
+      "arm1_3tuple_1pot_deadlock_rate": 0.7712,
+      "arm1_illegal_blends": 0,
+      "arm2_5tuple_2pot_solve_rate": 0.14,
+      "arm2_5tuple_2pot_deadlock_rate": 0.86,
+      "arm2_projector_shifts": 48,
+      "arm2_illegal_blends": 0,
+      "arm3_5tuple_cdcl_solve_rate": 0.1425,
+      "arm3_5tuple_cdcl_deadlock_rate": 0.8575,
+      "arm3_backjumps": 2,
+      "arm3_illegal_blends": 0
+    }
+  },
+  "G2_monkey_photo_tetrachromat_projector_shift_gaps": {
+    "n_gaps": 8,
+    "gap_pixels_total": 2048,
+    "unconstrained_blend_gap_psnr_dB": 17.289,
+    "trichromat_3tuple_1pot_gap_psnr_dB": 14.56,
+    "tetrachromat_5tuple_2pot_gap_psnr_dB": 14.664,
+    "unconstrained_material_bleed_rate": 0.0693,
+    "trichromat_material_bleed_rate": 0.1055,
+    "tetrachromat_material_bleed_rate": 0.064,
+    "tetrachromat_h4_nogood_shifts_rejected": 812,
+    "projector_shifts_committed": 16
+  },
+  "G5_verilog_rtl_synthesis_flea_bracket_2pot": {
+    "module": "flea_bracket_2pot",
+    "clock_cycles": 1,
+    "flip_flops": 0,
+    "hardware_multipliers": 0,
+    "ice40_SB_LUT4": 74,
+    "cmos2_total_gates": 276,
+    "cmos2_cells_by_type": {
+      "$_NAND_": 107,
+      "$_NOR_": 132,
+      "$_NOT_": 37
+    }
+  },
+  "gates": {
+    "G0_tetrachromat_h4_exact_and_100pct_metamer_split": true,
+    "G1_zero_illegal_blends_across_all_constrained_arms": true,
+    "G2_5tuple_2pot_slashes_deadlocks_vs_3tuple_at_p50": true,
+    "G3_unsatisfiable_wall_fails_closed_zero_hallucinations": true,
+    "G4_tetrachromat_5tuple_2pot_beats_trichromat_3tuple_on_photo_gaps": true,
+    "G5_verilog_bracket_2pot_zero_multipliers": true,
+    "all_6_gates_pass": true
+  }
+}

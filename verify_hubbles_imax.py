@@ -28,6 +28,7 @@ EXPERIMENTS = [
     ("experiments/exp10_flea_image_visual.py", "results/exp10_flea_image_visual.json"),
     ("experiments/exp11_flea_photo_monkey_benchmark.py", "results/exp11_flea_photo_monkey_benchmark.json"),
     ("experiments/exp12_flea_hybrid_wht_and_reverse_gen.py", "results/exp12_flea_hybrid_wht_and_reverse_gen.json"),
+    ("experiments/exp13_constrained_grammar_5tuple_tetrachromat.py", "results/exp13_constrained_grammar_5tuple_tetrachromat.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -152,6 +153,12 @@ def verify_results():
     assert d12["gates"]["all_5_gates_pass"] is True
     assert d12["hybrid_flea_plus_zeromul_2bit_wht"]["exp09_residual_roundtrip_bit_exact"] is True
     assert d12["hybrid_flea_plus_zeromul_2bit_wht"]["hardware_multipliers_in_residual_codec"] == 0
+
+    # exp13
+    d13 = json.loads((ROOT / EXPERIMENTS[12][1]).read_text())
+    assert d13["certifies_zero_unknowns"] is False
+    assert d13["gates"]["all_6_gates_pass"] is True
+    assert d13["G0_tetrachromat_h4_metamerism"]["h4_exact_integer_roundtrip_max_err"] == 0
 
 
 def verify_strict_sums():
