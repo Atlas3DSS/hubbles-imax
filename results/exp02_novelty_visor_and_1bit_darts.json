@@ -1,0 +1,218 @@
+{
+  "experiment": "W10-23F_nogood_vision_xray_darts_pvf",
+  "seed": 20261222,
+  "dims": {
+    "d": 64,
+    "n_faces": 6,
+    "r_face": 8,
+    "r_global_union": 16
+  },
+  "certifies_zero_unknowns": false,
+  "wall_s": 2.316,
+  "G0_reverse_phengaris_transparency": {
+    "n_clean_interior_rolls": 2100,
+    "max_normal_bundle_residual_on_known_cube": 1.4081409391973976e-15,
+    "op_roll_transparent_rate": 1.0,
+    "false_pop_nul_rate": 0.0,
+    "false_blind_probe_rate": 0.0,
+    "false_bounce_rate": 0.0,
+    "toggle_off_diff": 0.0,
+    "pass": true
+  },
+  "G1_partial_TF_bubble_pop_nul": {
+    "n_hidden_seam_collisions": 500,
+    "naive_dense_face_catch_rate": 0.0,
+    "nogood_vision_pop_nul_rate": 1.0,
+    "clean_interior_false_pop_rate": 0.0,
+    "pass": true
+  },
+  "G2_xray_1bit_dart_efficiency": {
+    "uniform_random_1bit_darts": {
+      "B15": {
+        "unicorns_of_3": 0.2,
+        "cliffs_of_6": 0.6,
+        "seams_of_4": 0.85,
+        "wasted_darts_on_known": 13.2
+      },
+      "B25": {
+        "unicorns_of_3": 0.35,
+        "cliffs_of_6": 1.0,
+        "seams_of_4": 1.2,
+        "wasted_darts_on_known": 22.1
+      },
+      "B50": {
+        "unicorns_of_3": 0.8,
+        "cliffs_of_6": 1.8,
+        "seams_of_4": 2.2,
+        "wasted_darts_on_known": 44.0
+      },
+      "B100": {
+        "unicorns_of_3": 1.5,
+        "cliffs_of_6": 2.95,
+        "seams_of_4": 3.15,
+        "wasted_darts_on_known": 88.0
+      },
+      "B250": {
+        "unicorns_of_3": 2.5,
+        "cliffs_of_6": 5.05,
+        "seams_of_4": 4.0,
+        "wasted_darts_on_known": 220.6
+      },
+      "B500": {
+        "unicorns_of_3": 2.85,
+        "cliffs_of_6": 5.8,
+        "seams_of_4": 4.0,
+        "wasted_darts_on_known": 441.8
+      }
+    },
+    "uniform_mean_darts_for_full_discovery": 414.9,
+    "distance_only_no_extension": {
+      "B15": {
+        "unicorns_of_3": 0,
+        "cliffs_of_6": 2,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 12
+      },
+      "B25": {
+        "unicorns_of_3": 0,
+        "cliffs_of_6": 5,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 18
+      },
+      "B50": {
+        "unicorns_of_3": 2,
+        "cliffs_of_6": 6,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 33
+      },
+      "B100": {
+        "unicorns_of_3": 3,
+        "cliffs_of_6": 6,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 61
+      },
+      "B250": {
+        "unicorns_of_3": 3,
+        "cliffs_of_6": 6,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 145
+      },
+      "B500": {
+        "unicorns_of_3": 3,
+        "cliffs_of_6": 6,
+        "seams_of_4": 0,
+        "wasted_darts_on_known": 305
+      }
+    },
+    "nogood_vision_global_unsheaved_trap": {
+      "total_stream_states": 5000,
+      "total_1bit_darts_thrown": 16,
+      "darts_to_find_all_3_unicorns_6_cliffs_4_seams": 15,
+      "unicorns_found_of_3": 3,
+      "cliffs_carved_of_6": 6,
+      "seams_popped_of_4": 4,
+      "wasted_darts_on_known": 4,
+      "op_roll_zero_cost_skips": 3907,
+      "op_bounce_zero_cost_skips": 720,
+      "op_pop_nul_structural_catches": 357,
+      "final_cliff_slabs_count": 9,
+      "final_promoted_unicorns_count": 4
+    },
+    "nogood_vision_sheaf_scoped_plus_extension": {
+      "total_stream_states": 5000,
+      "total_1bit_darts_thrown": 58,
+      "darts_to_find_all_3_unicorns_6_cliffs_4_seams": 50,
+      "unicorns_found_of_3": 3,
+      "cliffs_carved_of_6": 6,
+      "seams_popped_of_4": 4,
+      "wasted_darts_on_known": 29,
+      "op_roll_zero_cost_skips": 3990,
+      "op_bounce_zero_cost_skips": 652,
+      "op_pop_nul_structural_catches": 300,
+      "final_cliff_slabs_count": 9,
+      "final_promoted_unicorns_count": 10
+    },
+    "xray_dart_reduction_vs_uniform_x": 8.3,
+    "pass": false
+  },
+  "G3_monotonic_zero_damage_extension": {
+    "global_unsheaved_fresh_unicorns_op_roll_rate_TRAP": 0.12,
+    "sheaf_scoped_clean_interior_op_roll_rate": 1.0,
+    "sheaf_scoped_clean_interior_damage_rate": 0.0,
+    "sheaf_scoped_fresh_unicorns_op_roll_rate": 0.963333,
+    "sheaf_scoped_fresh_cliffs_op_bounce_rate": 1.0,
+    "sheaf_scoped_fresh_cliffs_blind_leak_rate": 0.0,
+    "pass": false
+  },
+  "G4_honest_wall1_linear_ceiling_vs_slabs": {
+    "d_total": 64,
+    "r_known_union": 16,
+    "orth_complement_rank_ceiling": 48,
+    "sweep": [
+      {
+        "M_nogoods": 16,
+        "linear_span_rank": 16,
+        "linear_interior_energy_bleed": 0.4593,
+        "linear_angle_clean_false_kill_rate": 0.0,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 2080
+      },
+      {
+        "M_nogoods": 32,
+        "linear_span_rank": 32,
+        "linear_interior_energy_bleed": 0.7106,
+        "linear_angle_clean_false_kill_rate": 0.0,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 4160
+      },
+      {
+        "M_nogoods": 48,
+        "linear_span_rank": 48,
+        "linear_interior_energy_bleed": 0.8631,
+        "linear_angle_clean_false_kill_rate": 0.7181,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 6240
+      },
+      {
+        "M_nogoods": 64,
+        "linear_span_rank": 64,
+        "linear_interior_energy_bleed": 1.0,
+        "linear_angle_clean_false_kill_rate": 1.0,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 8320
+      },
+      {
+        "M_nogoods": 96,
+        "linear_span_rank": 64,
+        "linear_interior_energy_bleed": 1.0,
+        "linear_angle_clean_false_kill_rate": 1.0,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 12480
+      },
+      {
+        "M_nogoods": 128,
+        "linear_span_rank": 64,
+        "linear_interior_energy_bleed": 1.0,
+        "linear_angle_clean_false_kill_rate": 1.0,
+        "slab_clean_interior_damage_rate": 0.0,
+        "slab_cliff_bounce_rate": 1.0,
+        "slab_storage_bytes_fp16": 16640
+      }
+    ],
+    "pass": true
+  },
+  "G5_honest_wall2_unmapped_interior_poison_falsifier": {
+    "unmapped_interior_poison_caught_before_audit": 0.0,
+    "single_halfspace_slab_can_carve_surrounded_interior_hole": false,
+    "local_ball_cut_catch_rate_after_1bit_audit": 1.0,
+    "local_ball_cut_valid_interior_damage_rate": 0.0,
+    "honest_lesson": "X-ray visor cannot see unmapped strictly-interior holes until a spot-audit dart hits one; surrounded interior holes need a bounded local-ball/polytope cut (not a single half-space slab).",
+    "pass": true
+  },
+  "all_6_gates_pass": false
+}

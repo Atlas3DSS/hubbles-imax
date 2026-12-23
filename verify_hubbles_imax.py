@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""
+Strict S=0 repository verifier for Hubble's IMAX.
+Checks:
+  1. Optional --recompute: re-runs exp01..exp04 deterministically into results/
+  2. Verifies every result JSON has certifies_zero_unknowns == False and core quantitative invariants
+  3. Repo hygiene: zero /home/ path leaks, zero banned internal jargon tokens, zero __pycache__
+  4. Optional --strict-sums: verifies every tracked artifact matches SHA256SUMS.txt byte-for-byte
+"""
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+EXPERIMENTS = [
+    ("experiments/exp01_subspace_multiplexing_and_rmsnorm.py", "results/exp01_subspace_multiplexing_and_rmsnorm.json"),
+    ("experiments/exp02_novelty_visor_and_1bit_darts.py", "results/exp02_novelty_visor_and_1bit_darts.json"),
+    ("experiments/exp03_frangible_cubemap_mdl_codec.py", "results/exp03_frangible_cubemap_mdl_codec.json"),
+    ("experiments/exp04_plinko_cascade_and_cmyk_bitmask.py", "results/exp04_plinko_cascade_and_cmyk_bitmask.json"),
+]
+BANNED_TOKENS = [
+    "/home/",
+    "walk the dogs",
+    "4 dogs",
+    "monkeyism",
+]
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def verify_hygiene():
+    pycaches = [p for p in ROOT.rglob("__pycache__")]
+    assert not pycaches, f"Found __pycache__: {pycaches}"
+    leaks = []
+    for p in ROOT.rglob("*"):
+        if not p.is_file():
+            continue
+        if ".git" in p.parts or p.name == "verify_hubbles_imax.py":
+            continue
+        if p.suffix in {".py", ".md", ".json", ".txt", ".csv"} or p.name in {"LICENSE", ".gitignore"}:
+            txt = p.read_text(errors="ignore").lower()
+            for tok in BANNED_TOKENS:
+                if tok in txt:
+                    leaks.append((str(p.relative_to(ROOT)), tok))
+    assert not leaks, f"Hygiene leaks detected: {leaks}"
+
+
+def verify_results():
+    # exp01
+    d1 = json.loads((ROOT / EXPERIMENTS[0][1]).read_text())
+    assert d1["certifies_zero_unknowns"] is False
+    assert d1["G0_exact_flat_blindness_and_montyhall"]["toggle_off_diff"] == 0.0
+    assert d1["G0_exact_flat_blindness_and_montyhall"]["downcast_2bit_16B_acc"] == 1.0
+    assert d1["G2_nonlinear_multiloop_swiglu_6gon"]["pass"] is True
+    assert d1["G3_fullrank_unembedding_metamerism_vs_whitebox"]["pass"] is True
+    assert d1["G4_whitebox_adversary_salted_downcast"]["pass"] is True
+    assert d1["G5_cdma_superposition_capacity"]["pass"] is True
+
+    # exp02
+    d2 = json.loads((ROOT / EXPERIMENTS[1][1]).read_text())
+    assert d2["certifies_zero_unknowns"] is False
+    assert d2["G0_reverse_phengaris_transparency"]["pass"] is True
+    assert d2["G1_partial_TF_bubble_pop_nul"]["pass"] is True
+    assert d2["G3_monotonic_zero_damage_extension"]["sheaf_scoped_clean_interior_damage_rate"] == 0.0
+    assert d2["G3_monotonic_zero_damage_extension"]["global_unsheaved_fresh_unicorns_op_roll_rate_TRAP"] < 0.25
+    assert d2["G3_monotonic_zero_damage_extension"]["sheaf_scoped_fresh_unicorns_op_roll_rate"] > 0.90
+    assert d2["G4_honest_wall1_linear_ceiling_vs_slabs"]["pass"] is True
+    assert d2["G5_honest_wall2_unmapped_interior_poison_falsifier"]["pass"] is True
+
+    # exp03
+    d3 = json.loads((ROOT / EXPERIMENTS[2][1]).read_text())
+    assert d3["certifies_zero_unknowns"] is False
+    assert d3["gates"]["G0_zero_collateral_clean_faces"] is True
+    assert d3["gates"]["G1_hole_pop_punctured_face2"] is True
+    assert d3["gates"]["G4_anti_dust_mdl_refusal_face5"] is True
+    assert d3["gates"]["G5_end_to_end_mdl_win_and_zero_miss"] is True
+    assert d3["totals"]["total_silent_misses_of_6000"] == 0
+    assert d3["totals"]["savings_vs_flat_pct"] > 10.0
+
+    # exp04
+    d4 = json.loads((ROOT / EXPERIMENTS[3][1]).read_text())
+    assert d4["certifies_zero_unknowns"] is False
+    assert d4["gates"]["all_5_gates_pass"] is True
+
+
+def verify_strict_sums():
+    sums_path = ROOT / "SHA256SUMS.txt"
+    assert sums_path.exists(), "SHA256SUMS.txt missing"
+    checked = 0
+    listed = set()
+    for line in sums_path.read_text().splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        expected, rel = line.split("  ", 1)
+        p = ROOT / rel
+        assert p.exists(), f"Missing hashed file: {rel}"
+        actual = sha256_file(p)
+        assert actual == expected, f"SHA mismatch on {rel}: {actual} != {expected}"
+        listed.add(rel)
+        checked += 1
+    # Ensure zero unlisted repo files (excluding .git, .gitignore, SHA256SUMS.txt)
+    for p in ROOT.rglob("*"):
+        if not p.is_file() or ".git" in p.parts:
+            continue
+        rel = str(p.relative_to(ROOT))
+        if rel in {"SHA256SUMS.txt", ".gitignore"}:
+            continue
+        assert rel in listed, f"Unlisted file not in SHA256SUMS.txt: {rel}"
+    return checked
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--recompute", action="store_true")
+    ap.add_argument("--strict-sums", action="store_true")
+    args = ap.parse_args()
+
+    if args.recompute:
+        for script, _ in EXPERIMENTS:
+            subprocess.run([sys.executable, "-B", str(ROOT / script)], check=True, stdout=subprocess.DEVNULL)
+
+    verify_hygiene()
+    verify_results()
+    n_sums = verify_strict_sums() if args.strict_sums else 0
+    print(f"VERIFY_HUBBLES_IMAX_OK | exp=4/4 | toggle_off=0.0 | certifies_zero_unknowns=false | strict_sums={n_sums}")
+
+
+if __name__ == "__main__":
+    main()

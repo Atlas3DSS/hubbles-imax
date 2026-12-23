@@ -1,0 +1,317 @@
+{
+  "experiment": "W10-23G_frangible_cubemap_codec_pvf",
+  "seed": 20261222,
+  "dims": {
+    "d": 16,
+    "r_tan": 4,
+    "eps_tol": 0.05,
+    "n_total_points": 6000
+  },
+  "certifies_zero_unknowns": false,
+  "wall_s": 0.327,
+  "totals": {
+    "raw_fp32_bytes": 768000,
+    "flat_dense_cubemap_bytes": 55294.4,
+    "ungated_dust_k12_bytes": 57276.1,
+    "frangible_mdl_xray_bytes": 46685.2,
+    "savings_vs_flat_bytes": 8609.2,
+    "savings_vs_flat_pct": 15.57,
+    "savings_vs_ungated_dust_pct": 18.49,
+    "compression_ratio_vs_fp32": 16.45,
+    "total_silent_misses_of_6000": 0
+  },
+  "gates": {
+    "G0_zero_collateral_clean_faces": true,
+    "G1_hole_pop_punctured_face2": true,
+    "G2_curvature_mitosis_face3": false,
+    "G3_sheaf_fission_tear_seam_face4": false,
+    "G4_anti_dust_mdl_refusal_face5": true,
+    "G5_end_to_end_mdl_win_and_zero_miss": true,
+    "all_6_gates_pass": false
+  },
+  "per_face": {
+    "face_0": {
+      "flat_baseline": {
+        "total_bytes": 5433.5,
+        "bits_per_point": 43.468,
+        "normal_resid_bytes": 962.6,
+        "mean_pre_quant_normal_err": 0.02717
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 5695.1,
+        "normal_resid_bytes": 910.7,
+        "mean_pre_quant_normal_err": 0.02619
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 5727.6,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 938.4,
+          "mean_pre_quant_normal_err": 0.02671
+        },
+        "k4": {
+          "total_bytes": 6263.4,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 875.7,
+          "mean_pre_quant_normal_err": 0.02588
+        },
+        "k8": {
+          "total_bytes": 7092.0,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 802.1,
+          "mean_pre_quant_normal_err": 0.0249
+        },
+        "k12": {
+          "total_bytes": 7723.5,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 744.8,
+          "mean_pre_quant_normal_err": 0.0243
+        }
+      },
+      "ungated_dust_k12_bytes": 7723.5,
+      "mdl_selected_action": "keep_flat",
+      "mdl_selected_total_bytes": 5433.5,
+      "mdl_selected_bits_per_point": 43.468,
+      "mdl_delta_bytes_vs_flat": 0.0,
+      "max_recon_l2_err": 0.036039,
+      "silent_misses": 0
+    },
+    "face_1": {
+      "flat_baseline": {
+        "total_bytes": 5403.5,
+        "bits_per_point": 43.228,
+        "normal_resid_bytes": 953.3,
+        "mean_pre_quant_normal_err": 0.02679
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 5634.7,
+        "normal_resid_bytes": 862.9,
+        "mean_pre_quant_normal_err": 0.02583
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 5676.4,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 914.7,
+          "mean_pre_quant_normal_err": 0.02628
+        },
+        "k4": {
+          "total_bytes": 6196.5,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 838.4,
+          "mean_pre_quant_normal_err": 0.02542
+        },
+        "k8": {
+          "total_bytes": 6955.4,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 756.6,
+          "mean_pre_quant_normal_err": 0.0244
+        },
+        "k12": {
+          "total_bytes": 7571.8,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 702.4,
+          "mean_pre_quant_normal_err": 0.02384
+        }
+      },
+      "ungated_dust_k12_bytes": 7571.8,
+      "mdl_selected_action": "keep_flat",
+      "mdl_selected_total_bytes": 5403.5,
+      "mdl_selected_bits_per_point": 43.228,
+      "mdl_delta_bytes_vs_flat": 0.0,
+      "max_recon_l2_err": 0.035775,
+      "silent_misses": 0
+    },
+    "face_2": {
+      "flat_baseline": {
+        "total_bytes": 5689.2,
+        "bits_per_point": 45.513,
+        "normal_resid_bytes": 956.7,
+        "mean_pre_quant_normal_err": 0.02693
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 5957.9,
+        "normal_resid_bytes": 862.9,
+        "mean_pre_quant_normal_err": 0.02595
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 6017.7,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 933.8,
+          "mean_pre_quant_normal_err": 0.02653
+        },
+        "k4": {
+          "total_bytes": 6480.5,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 871.7,
+          "mean_pre_quant_normal_err": 0.02572
+        },
+        "k8": {
+          "total_bytes": 7250.7,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 778.1,
+          "mean_pre_quant_normal_err": 0.0247
+        },
+        "k12": {
+          "total_bytes": 7945.6,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 738.1,
+          "mean_pre_quant_normal_err": 0.02414
+        }
+      },
+      "ungated_dust_k12_bytes": 7945.6,
+      "mdl_selected_action": "hole_pop_punctured_face",
+      "mdl_selected_total_bytes": 5723.2,
+      "mdl_selected_bits_per_point": 45.785,
+      "mdl_delta_bytes_vs_flat": 34.0,
+      "max_recon_l2_err": 0.037439,
+      "silent_misses": 0,
+      "hole_pop": {
+        "hole_radius_planted": 0.9177,
+        "hole_header_bytes": 34.0,
+        "naive_flat_hole_catch_rate": 0.0,
+        "xray_op_pop_nul_hole_catch_rate": 1.0,
+        "valid_face2_interior_damage_rate": 0.0
+      }
+    },
+    "face_3": {
+      "flat_baseline": {
+        "total_bytes": 13061.8,
+        "bits_per_point": 104.494,
+        "normal_resid_bytes": 8532.4,
+        "mean_pre_quant_normal_err": 0.85463
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 12814.3,
+        "normal_resid_bytes": 8043.8,
+        "mean_pre_quant_normal_err": 0.68902
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 12740.1,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 7967.5,
+          "mean_pre_quant_normal_err": 0.66587
+        },
+        "k4": {
+          "total_bytes": 11912.5,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 6771.0,
+          "mean_pre_quant_normal_err": 0.41062
+        },
+        "k8": {
+          "total_bytes": 11831.6,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 5965.3,
+          "mean_pre_quant_normal_err": 0.28209
+        },
+        "k12": {
+          "total_bytes": 11801.6,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 5345.6,
+          "mean_pre_quant_normal_err": 0.21844
+        }
+      },
+      "ungated_dust_k12_bytes": 11801.6,
+      "mdl_selected_action": "curvature_mitosis_k12",
+      "mdl_selected_total_bytes": 11801.6,
+      "mdl_selected_bits_per_point": 94.413,
+      "mdl_delta_bytes_vs_flat": -1260.2,
+      "max_recon_l2_err": 0.037464,
+      "silent_misses": 0
+    },
+    "face_4": {
+      "flat_baseline": {
+        "total_bytes": 13211.9,
+        "bits_per_point": 105.695,
+        "normal_resid_bytes": 8642.8,
+        "mean_pre_quant_normal_err": 0.94907
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 12961.7,
+        "normal_resid_bytes": 7878.5,
+        "mean_pre_quant_normal_err": 0.65237
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 5828.9,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 917.6,
+          "mean_pre_quant_normal_err": 0.02624
+        },
+        "k4": {
+          "total_bytes": 6304.3,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 866.8,
+          "mean_pre_quant_normal_err": 0.02564
+        },
+        "k8": {
+          "total_bytes": 7087.7,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 784.8,
+          "mean_pre_quant_normal_err": 0.02476
+        },
+        "k12": {
+          "total_bytes": 7726.3,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 728.5,
+          "mean_pre_quant_normal_err": 0.02427
+        }
+      },
+      "ungated_dust_k12_bytes": 7726.3,
+      "mdl_selected_action": "curvature_mitosis_k2",
+      "mdl_selected_total_bytes": 5828.9,
+      "mdl_selected_bits_per_point": 46.631,
+      "mdl_delta_bytes_vs_flat": -7383.0,
+      "max_recon_l2_err": 0.040016,
+      "silent_misses": 0
+    },
+    "face_5": {
+      "flat_baseline": {
+        "total_bytes": 12494.5,
+        "bits_per_point": 99.956,
+        "normal_resid_bytes": 8043.9,
+        "mean_pre_quant_normal_err": 0.74979
+      },
+      "sheaf_fission_candidate": {
+        "total_bytes": 12715.9,
+        "normal_resid_bytes": 7958.2,
+        "mean_pre_quant_normal_err": 0.7232
+      },
+      "mitosis_sweep": {
+        "k2": {
+          "total_bytes": 12726.4,
+          "header_bytes": 320.0,
+          "normal_resid_bytes": 8002.8,
+          "mean_pre_quant_normal_err": 0.73488
+        },
+        "k4": {
+          "total_bytes": 13192.9,
+          "header_bytes": 640.0,
+          "normal_resid_bytes": 7917.1,
+          "mean_pre_quant_normal_err": 0.70998
+        },
+        "k8": {
+          "total_bytes": 13941.5,
+          "header_bytes": 1280.0,
+          "normal_resid_bytes": 7829.0,
+          "mean_pre_quant_normal_err": 0.68396
+        },
+        "k12": {
+          "total_bytes": 14507.3,
+          "header_bytes": 1920.0,
+          "normal_resid_bytes": 7788.8,
+          "mean_pre_quant_normal_err": 0.67276
+        }
+      },
+      "ungated_dust_k12_bytes": 14507.3,
+      "mdl_selected_action": "keep_flat",
+      "mdl_selected_total_bytes": 12494.5,
+      "mdl_selected_bits_per_point": 99.956,
+      "mdl_delta_bytes_vs_flat": 0.0,
+      "max_recon_l2_err": 0.037719,
+      "silent_misses": 0
+    }
+  }
+}

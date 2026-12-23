@@ -1,0 +1,253 @@
+{
+  "experiment": "W10-23H_plinko_nogood_cascade_and_cmyk_pvf",
+  "seed": 20261222,
+  "params": {
+    "N_cands": 100000,
+    "N_queries": 200,
+    "C_step": 100.0,
+    "C_crack": 1.0,
+    "C_verify": 10.0,
+    "roll_block": 100
+  },
+  "certifies_zero_unknowns": false,
+  "wall_s": 17.562,
+  "pure_coarse_rolling_baseline": {
+    "hit_rate": 1.0,
+    "mean_steps": 510.8,
+    "mean_cost": 51092.0
+  },
+  "ambiguity_sweep_G0_G1_G2": [
+    {
+      "p_ambig": 0.0,
+      "greedy": {
+        "hit_rate": 1.0,
+        "mean_cost": 126.8,
+        "speedup_vs_rolling_x": 403.03,
+        "mean_cracks": 16.8,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 1.0,
+        "mean_cost": 126.8,
+        "speedup_vs_rolling_x": 403.03,
+        "mean_cracks": 16.8,
+        "max_peak_live_shards": 1
+      },
+      "m85_capped": {
+        "hit_rate": 1.0,
+        "mean_cost": 126.8,
+        "speedup_vs_rolling_x": 403.03,
+        "mean_cracks": 16.8,
+        "max_peak_live_shards": 1
+      }
+    },
+    {
+      "p_ambig": 0.15,
+      "greedy": {
+        "hit_rate": 0.275,
+        "mean_cost": 126.9,
+        "speedup_vs_rolling_x": 402.68,
+        "mean_cracks": 16.9,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 1.0,
+        "mean_cost": 151.5,
+        "speedup_vs_rolling_x": 337.15,
+        "mean_cracks": 28.7,
+        "max_peak_live_shards": 14
+      },
+      "m85_capped": {
+        "hit_rate": 0.995,
+        "mean_cost": 156.5,
+        "speedup_vs_rolling_x": 326.47,
+        "mean_cracks": 30.1,
+        "max_peak_live_shards": 16
+      }
+    },
+    {
+      "p_ambig": 0.3,
+      "greedy": {
+        "hit_rate": 0.055,
+        "mean_cost": 126.9,
+        "speedup_vs_rolling_x": 402.54,
+        "mean_cracks": 16.9,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 1.0,
+        "mean_cost": 284.3,
+        "speedup_vs_rolling_x": 179.73,
+        "mean_cracks": 70.8,
+        "max_peak_live_shards": 67
+      },
+      "m85_capped": {
+        "hit_rate": 0.945,
+        "mean_cost": 286.5,
+        "speedup_vs_rolling_x": 178.34,
+        "mean_cracks": 68.8,
+        "max_peak_live_shards": 16
+      }
+    },
+    {
+      "p_ambig": 0.5,
+      "greedy": {
+        "hit_rate": 0.005,
+        "mean_cost": 126.9,
+        "speedup_vs_rolling_x": 402.76,
+        "mean_cracks": 16.9,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 1.0,
+        "mean_cost": 2030.5,
+        "speedup_vs_rolling_x": 25.16,
+        "mean_cracks": 407.4,
+        "max_peak_live_shards": 313
+      },
+      "m85_capped": {
+        "hit_rate": 0.54,
+        "mean_cost": 766.6,
+        "speedup_vs_rolling_x": 66.65,
+        "mean_cracks": 170.4,
+        "max_peak_live_shards": 16
+      }
+    },
+    {
+      "p_ambig": 0.7,
+      "greedy": {
+        "hit_rate": 0.0,
+        "mean_cost": 126.8,
+        "speedup_vs_rolling_x": 403.08,
+        "mean_cracks": 16.8,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 1.0,
+        "mean_cost": 11179.1,
+        "speedup_vs_rolling_x": 4.57,
+        "mean_cracks": 1681.9,
+        "max_peak_live_shards": 1073
+      },
+      "m85_capped": {
+        "hit_rate": 0.355,
+        "mean_cost": 1111.5,
+        "speedup_vs_rolling_x": 45.97,
+        "mean_cracks": 229.3,
+        "max_peak_live_shards": 16
+      }
+    },
+    {
+      "p_ambig": 0.9,
+      "greedy": {
+        "hit_rate": 0.0,
+        "mean_cost": 126.7,
+        "speedup_vs_rolling_x": 403.41,
+        "mean_cracks": 16.6,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 0.875,
+        "mean_cost": 64923.3,
+        "speedup_vs_rolling_x": 0.79,
+        "mean_cracks": 7772.0,
+        "max_peak_live_shards": 3919
+      },
+      "m85_capped": {
+        "hit_rate": 0.105,
+        "mean_cost": 1462.4,
+        "speedup_vs_rolling_x": 34.94,
+        "mean_cracks": 283.0,
+        "max_peak_live_shards": 16
+      }
+    },
+    {
+      "p_ambig": 1.0,
+      "greedy": {
+        "hit_rate": 0.0,
+        "mean_cost": 126.5,
+        "speedup_vs_rolling_x": 403.76,
+        "mean_cracks": 16.5,
+        "max_peak_live_shards": 1
+      },
+      "uncapped": {
+        "hit_rate": 0.235,
+        "mean_cost": 199949.4,
+        "speedup_vs_rolling_x": 0.26,
+        "mean_cracks": 22060.9,
+        "max_peak_live_shards": 6887
+      },
+      "m85_capped": {
+        "hit_rate": 0.005,
+        "mean_cost": 1661.0,
+        "speedup_vs_rolling_x": 30.76,
+        "mean_cracks": 296.3,
+        "max_peak_live_shards": 16
+      }
+    }
+  ],
+  "dimensional_wall_G3": [
+    {
+      "dim": 2,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 2
+    },
+    {
+      "dim": 3,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 6
+    },
+    {
+      "dim": 4,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 24
+    },
+    {
+      "dim": 6,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 720
+    },
+    {
+      "dim": 8,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 40320
+    },
+    {
+      "dim": 16,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": 20922789888000
+    },
+    {
+      "dim": 64,
+      "binary_crack_children": 2,
+      "simplicial_triangulation_children_d_fact": "1.27e+89 (64!)"
+    }
+  ],
+  "prebaked_cmyk_bitmask_G4": {
+    "n_pixels": 65536,
+    "prebaked_2bit_bitmask_bytes": 844,
+    "popped_seam_cells_of_3375": 309,
+    "popped_seam_cells_pct": 9.16,
+    "px_op_roll_pct": 86.98,
+    "px_op_bounce_tac_pct": 0.0,
+    "px_op_pop_nul_seam_pct": 13.02,
+    "lut16_bytes": 32768,
+    "lut65_bytes": 2197000,
+    "plinko_total_bytes": 100356,
+    "memory_cut_vs_lut65_x": 21.89,
+    "lut16_max_abs_err": 0.0401,
+    "plinko_max_abs_err": 0.013702,
+    "lut65_max_abs_err": 0.006262,
+    "seam_mean_err_cut_vs_lut16_x": 3.16,
+    "tac_wall_violations": 0,
+    "pass": true
+  },
+  "gates": {
+    "G0_clean_plinko_speedup": true,
+    "G1_m85_capped_beats_greedy_and_rolling_at_30pct_ambig": true,
+    "G2_unstructured_needle_honest_falsifier": true,
+    "G3_binary_vs_dfact_documented": true,
+    "G4_prebaked_cmyk_1kb_bitmask_seam_pop": true,
+    "all_5_gates_pass": true
+  }
+}

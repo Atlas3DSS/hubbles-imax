@@ -1,0 +1,36 @@
+# Acknowledgements
+
+We explicitly credit both the foundational pre-2000 discoverers of every underlying mechanism and the modern researchers and engineers whose published work informs and benchmarks `hubbles-imax`.
+
+## Pre-2000 Foundational Ancestors
+- **H. Freudenthal (1942)** & **H. S. M. Coxeter (1948)** — Simplicial triangulations and regular polytope geometry.
+- **D. Gabor (1946, 1948)** — Time-frequency atomic representation and optical holography.
+- **C. E. Shannon (1948)** & **R. W. Hamming (1950)** — Channel capacity, rate-distortion, and error-correcting codes.
+- **R. E. Gomory (1958)** & **J. E. Kelley (1960)** — Cutting-plane optimization methods.
+- **P. J. van Heerden (1963)** — Theory of 3D volumetric holographic optical storage.
+- **R. E. Moore (1966)** — Interval analysis and branch-and-bound bounds.
+- **D. J. Willshaw, O. P. Buneman & H. C. Longuet-Higgins (1969)** — Non-holographic associative memory.
+- **J. L. Bentley (1975)** & **H. Fuchs, Z. M. Kedem & B. F. Naylor (1980)** — KD-trees and Binary Space Partitioning (BSP).
+- **T. Kohonen & E. Oja (1976)** — Orthogonalizing adaptive novelty filter (*Biological Cybernetics*, 21:85–95).
+- **N. D. Belnap (1977)** — Four-valued bilattice logic (`True / False / Both / Neither`).
+- **J. Rissanen (1978)** — Minimum Description Length (MDL) principle.
+- **T. Sakamoto (1979)** — 6-tetrahedra color-space LUT interpolation.
+- **N. G. de Bruijn (1981)** — Cut-and-project quasicrystal tilings.
+- **A. Blake & A. Zisserman (1987)** — Weak membrane models and line processes (*Visual Reconstruction*).
+- **P. Kanerva (1988)** — Sparse Distributed Memory (SDM).
+- **J. H. Conway & N. J. A. Sloane (1988)** — `A2` hexagonal and sphere-packing lattices.
+- **D. Mumford & J. Shah (1989)** & **L. Ambrosio & V. M. Tortorelli (1990/1992)** — Free-discontinuity variational functionals.
+- **M. Padberg & G. Rinaldi (1991)** — Branch-and-Cut integer optimization.
+- **R. R. Coifman & M. V. Wickerhauser (1992)** — Entropy-based Best-Basis wavelet packet binary trees.
+- **J. F. Heanue, M. C. Bashaw & L. Hesselink (1994)** — Volume holographic storage and retrieval of digital data (*Science*).
+- **T. A. Plate (1995)** — Holographic Reduced Representations (HRR).
+
+## Storage Industry & Modern AI / ML Builders
+- **IBM / Stanford DARPA HDSS**, **InPhase Technologies / Bell Labs / SanDisk**, and **Microsoft Research Project Silica** — Physical volumetric holographic and femtosecond-laser glass storage engineering.
+- **B. Cheung, A. Terekhov, Y. Chen, P. Agrawal & B. A. Olshausen (2019)** — *Superposition of Many Models into One* (orthogonal context-key superposition).
+- **S. Schonsheck, J. Chen & R. Lai (2019)** — *Chart Auto-Encoders for Manifold Structured Data*.
+- **M. Wortsman et al. (2020)** — *Supermasks in Superposition (SupSup)*.
+- **S. Ravfogel et al. (2020)** — *Iterative Nullspace Projection (INLP)*.
+- **K. Meng et al. (2022)** — *ROME / MEMIT*.
+- **J. Fang et al. (2024/2025)** — *AlphaEdit: Null-Space Constrained Knowledge Editing for Language Models* (ICLR Outstanding Paper).
+- **Authors of HMNS, NullSteer, Angular Steering, and HDRAM (2024–2026)** — Geometry-aware activation-space null-space steering and spread-spectrum latent memory.
