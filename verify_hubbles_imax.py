@@ -20,6 +20,7 @@ EXPERIMENTS = [
     ("experiments/exp02_novelty_visor_and_1bit_darts.py", "results/exp02_novelty_visor_and_1bit_darts.json"),
     ("experiments/exp03_frangible_cubemap_mdl_codec.py", "results/exp03_frangible_cubemap_mdl_codec.json"),
     ("experiments/exp04_plinko_cascade_and_cmyk_bitmask.py", "results/exp04_plinko_cascade_and_cmyk_bitmask.json"),
+    ("experiments/exp05_counterflow_nogood_relay.py", "results/exp05_counterflow_nogood_relay.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -91,6 +92,12 @@ def verify_results():
     assert d4["certifies_zero_unknowns"] is False
     assert d4["gates"]["all_5_gates_pass"] is True
 
+    # exp05
+    d5 = json.loads((ROOT / EXPERIMENTS[4][1]).read_text())
+    assert d5["certifies_zero_unknowns"] is False
+    assert d5["G0_toggle_off_exact"]["toggle_off_max_step_diff"] == 0
+    assert d5["all_5_gates_pass"] is True
+
 
 def verify_strict_sums():
     sums_path = ROOT / "SHA256SUMS.txt"
@@ -132,7 +139,7 @@ def main():
     verify_hygiene()
     verify_results()
     n_sums = verify_strict_sums() if args.strict_sums else 0
-    print(f"VERIFY_HUBBLES_IMAX_OK | exp=4/4 | toggle_off=0.0 | certifies_zero_unknowns=false | strict_sums={n_sums}")
+    print(f"VERIFY_HUBBLES_IMAX_OK | exp={len(EXPERIMENTS)}/{len(EXPERIMENTS)} | toggle_off=0.0 | certifies_zero_unknowns=false | strict_sums={n_sums}")
 
 
 if __name__ == "__main__":

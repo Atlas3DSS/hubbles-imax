@@ -1,0 +1,159 @@
+{
+  "experiment": "exp05_counterflow_nogood_relay",
+  "seed": 20261222,
+  "certifies_zero_unknowns": false,
+  "wall_s": 0.234,
+  "G0_toggle_off_exact": {
+    "toggle_off_max_step_diff": 0,
+    "pass": true
+  },
+  "G1_hex_grid_6gon_4runner_relay": {
+    "n_hex_mazes": 200,
+    "naive_deterministic_policy": {
+      "find_rate": 0.08,
+      "mean_found_tick": 110.83,
+      "mean_forward_steps": 401.26,
+      "mean_dead_hits": 170.02,
+      "mean_redundant_dead_hits": 165.1,
+      "mean_unique_explored": 13.97
+    },
+    "naive_independent_random_fair_baseline": {
+      "find_rate": 0.915,
+      "mean_found_tick": 43.86,
+      "mean_forward_steps": 165.67,
+      "mean_dead_hits": 61.97,
+      "mean_redundant_dead_hits": 49.55,
+      "mean_unique_explored": 33.95
+    },
+    "counterflow_nogood_4runner_relay": {
+      "find_rate": 0.98,
+      "mean_found_tick": 27.2,
+      "mean_forward_steps": 99.22,
+      "mean_dead_hits": 12.64,
+      "mean_redundant_dead_hits": 0.1,
+      "mean_unique_explored": 34.54
+    },
+    "redundant_dead_hit_reduction_vs_fair_pct": 99.8,
+    "forward_step_speedup_vs_fair_x": 1.67,
+    "pass": true
+  },
+  "G2_G3_grid_density_fanout_and_corridor_wall": {
+    "sweep": [
+      {
+        "out_degree_n_plus_1": 1,
+        "remaining_non_dead_exits_n": 0,
+        "distinct_non_overlapping_paths_of_4": 1,
+        "full_4way_divergence_possible": false,
+        "corridor_op_bounce_backjump_required": true,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 2,
+        "remaining_non_dead_exits_n": 1,
+        "distinct_non_overlapping_paths_of_4": 2,
+        "full_4way_divergence_possible": false,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 3,
+        "remaining_non_dead_exits_n": 2,
+        "distinct_non_overlapping_paths_of_4": 3,
+        "full_4way_divergence_possible": false,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 4,
+        "remaining_non_dead_exits_n": 3,
+        "distinct_non_overlapping_paths_of_4": 4,
+        "full_4way_divergence_possible": true,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 6,
+        "remaining_non_dead_exits_n": 5,
+        "distinct_non_overlapping_paths_of_4": 4,
+        "full_4way_divergence_possible": true,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 8,
+        "remaining_non_dead_exits_n": 7,
+        "distinct_non_overlapping_paths_of_4": 4,
+        "full_4way_divergence_possible": true,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      },
+      {
+        "out_degree_n_plus_1": 12,
+        "remaining_non_dead_exits_n": 11,
+        "distinct_non_overlapping_paths_of_4": 4,
+        "full_4way_divergence_possible": true,
+        "corridor_op_bounce_backjump_required": false,
+        "naive_trailing_wasted_dead_passes": 3,
+        "counterflow_trailing_wasted_dead_passes": 0
+      }
+    ],
+    "pass": true
+  },
+  "G4_detection_lag_kinematic_bound": {
+    "law": "Delta_spacing >= h_detect + 1 (for 1-step synced handoff)",
+    "sweep": [
+      {
+        "h_detect_steps_deep": 1,
+        "fixed_spacing_Delta": 2,
+        "baton_ready_tick_with_1step_sync": 3,
+        "r1_branch_entry_tick": 3,
+        "r1_overshoot_steps_at_Delta2": 0,
+        "zero_overshoot_at_Delta2": true,
+        "min_zero_overshoot_Delta": 2,
+        "overshoot_at_Delta_eq_h_plus_1": 0,
+        "rollback_0ulp_restores_clean_fork": true
+      },
+      {
+        "h_detect_steps_deep": 2,
+        "fixed_spacing_Delta": 2,
+        "baton_ready_tick_with_1step_sync": 4,
+        "r1_branch_entry_tick": 3,
+        "r1_overshoot_steps_at_Delta2": 1,
+        "zero_overshoot_at_Delta2": false,
+        "min_zero_overshoot_Delta": 3,
+        "overshoot_at_Delta_eq_h_plus_1": 0,
+        "rollback_0ulp_restores_clean_fork": true
+      },
+      {
+        "h_detect_steps_deep": 3,
+        "fixed_spacing_Delta": 2,
+        "baton_ready_tick_with_1step_sync": 5,
+        "r1_branch_entry_tick": 3,
+        "r1_overshoot_steps_at_Delta2": 2,
+        "zero_overshoot_at_Delta2": false,
+        "min_zero_overshoot_Delta": 4,
+        "overshoot_at_Delta_eq_h_plus_1": 0,
+        "rollback_0ulp_restores_clean_fork": true
+      },
+      {
+        "h_detect_steps_deep": 4,
+        "fixed_spacing_Delta": 2,
+        "baton_ready_tick_with_1step_sync": 6,
+        "r1_branch_entry_tick": 3,
+        "r1_overshoot_steps_at_Delta2": 3,
+        "zero_overshoot_at_Delta2": false,
+        "min_zero_overshoot_Delta": 5,
+        "overshoot_at_Delta_eq_h_plus_1": 0,
+        "rollback_0ulp_restores_clean_fork": true
+      }
+    ],
+    "pass": true
+  },
+  "all_5_gates_pass": true
+}

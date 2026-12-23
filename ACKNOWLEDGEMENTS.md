@@ -24,6 +24,7 @@ We explicitly credit both the foundational pre-2000 discoverers of every underly
 - **R. R. Coifman & M. V. Wickerhauser (1992)** — Entropy-based Best-Basis wavelet packet binary trees.
 - **J. F. Heanue, M. C. Bashaw & L. Hesselink (1994)** — Volume holographic storage and retrieval of digital data (*Science*).
 - **T. A. Plate (1995)** — Holographic Reduced Representations (HRR).
+- **R. M. Tomasulo (1967)**, **B. H. Bloom (1970)**, **P. Cousot & R. Cousot (1977)**, **A. K. Mackworth (1977)**, **R. M. Stallman & G. J. Sussman (1977)**, **F. Glover (1986)**, **J. L. Hennessy & D. A. Patterson (1990)**, **M. Dorigo (1992)**, **J. P. Marques-Silva & K. A. Sakallah (1999)**, and **P. Viola & M. Jones (2001)** — Pipeline forwarding, Bloom negative rejection, abstract interpretation, constraint propagation, Tabu search, repulsive pheromone signaling, CDCL nogood learning, and asymmetric rejection cascades.
 
 ## Storage Industry & Modern AI / ML Builders
 - **IBM / Stanford DARPA HDSS**, **InPhase Technologies / Bell Labs / SanDisk**, and **Microsoft Research Project Silica** — Physical volumetric holographic and femtosecond-laser glass storage engineering.
