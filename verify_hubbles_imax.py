@@ -26,6 +26,7 @@ EXPERIMENTS = [
     ("experiments/exp08_miniature_flea_imax_rtl_sim.py", "results/exp08_miniature_flea_imax_rtl_sim.json"),
     ("experiments/exp09_flea_zero_mul_byte_predictor.py", "results/exp09_flea_zero_mul_byte_predictor.json"),
     ("experiments/exp10_flea_image_visual.py", "results/exp10_flea_image_visual.json"),
+    ("experiments/exp11_flea_photo_monkey_benchmark.py", "results/exp11_flea_photo_monkey_benchmark.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -137,6 +138,12 @@ def verify_results():
     assert d10["certifies_zero_unknowns"] is False
     assert d10["gates"]["all_5_gates_pass"] is True
     assert d10["zeromul_lossless_2d_image_codec"]["A4_roundtrip_bit_exact"] is True
+
+    # exp11
+    d11 = json.loads((ROOT / EXPERIMENTS[10][1]).read_text())
+    assert d11["certifies_zero_unknowns"] is False
+    assert d11["gates"]["all_5_gates_pass"] is True
+    assert d11["zeromul_lossless_loco_plus_exp09"]["A4_roundtrip_bit_exact"] is True
 
 
 def verify_strict_sums():

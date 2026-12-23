@@ -1,0 +1,59 @@
+{
+  "experiment": "exp11_flea_photo_monkey_benchmark",
+  "certifies_zero_unknowns": false,
+  "wall_s": 10.6,
+  "source_asset": "docs/assets/macaca_nigra_self_portrait_256.png",
+  "source_license": "Public Domain (2011 Macaca nigra self-portrait, Wikimedia Commons)",
+  "raw_rgb_bytes": 196608,
+  "lossy_compact_comparison": {
+    "flea_frangible_mdl": {
+      "compressed_bytes": 18535,
+      "compression_ratio_vs_raw": 10.61,
+      "psnr_dB": 25.797,
+      "visor_tile_counts": {
+        "OP_ROLL_smooth_planes": 1116,
+        "OP_POP_NUL_sheaf_cracks": 1575,
+        "OP_BOUNCE_dark_cutouts": 52,
+        "OP_BLIND_PROBE_fine_fur_halts": 63,
+        "mdl_quad_splits": 914
+      }
+    },
+    "flat_dense_svd_matched_bytes": {
+      "svd_rank": 6,
+      "compressed_bytes": 18432,
+      "psnr_dB": 20.715,
+      "flea_advantage_dB": 5.082
+    },
+    "jpeg_1992_dct_matched_bytes_honest_control": {
+      "quality": 79,
+      "compressed_bytes": 18287,
+      "psnr_dB": 32.009,
+      "honest_gap_jpeg_minus_flea_dB": 6.211,
+      "diagnosis": "Smooth 2D DCT cosine blocks beat piecewise-linear + 7B step-crack tiles on stochastic high-frequency fur, motivating Stage 2B hybrid Flea-crack scaffold + small high-frequency residual bridge."
+    }
+  },
+  "zeromul_lossless_loco_plus_exp09": {
+    "A0_order0_bpb": 5.96122,
+    "A1_contig_bpb": 5.93787,
+    "A2_planks_bpb": 5.91048,
+    "A3_l1_l2_match_bpb": 5.72579,
+    "A4_full_flea_belnap_bytes": 140425,
+    "A4_full_flea_belnap_bpb": 5.71391,
+    "A4_roundtrip_bit_exact": true,
+    "A5_float_control_ideal_bpb": 5.56089,
+    "standard_png_optimize_bytes": 141610,
+    "standard_png_optimize_bpb": 5.76213,
+    "zlib9_on_loco_bytes": 152137,
+    "zlib9_on_loco_bpb": 6.19047,
+    "savings_vs_png_bytes": 1185,
+    "savings_vs_zlib9_loco_bytes": 11712
+  },
+  "gates": {
+    "G0_flea_beats_matched_byte_flat_svd_on_real_photo": true,
+    "G1_sheaf_fission_cracks_engaged_on_photo_contours": true,
+    "G2_zeromul_lossless_roundtrip_bit_exact_on_real_photo": true,
+    "G3_zeromul_lossless_beats_standard_png_on_real_photo": true,
+    "G4_honest_jpeg_gap_logged": true,
+    "all_5_gates_pass": true
+  }
+}
