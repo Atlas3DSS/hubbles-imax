@@ -1,0 +1,101 @@
+{
+  "experiment": "exp06_holographic_visor_relay_l1_l2",
+  "seed": 20261222,
+  "dims": {
+    "d": 256,
+    "r_flat": 128,
+    "k_jungle": 16
+  },
+  "certifies_zero_unknowns": false,
+  "wall_s": 4.178,
+  "G0_rmsnorm_zero_bleed_and_toggle_off": {
+    "toggle_off_max_step_diff": 0,
+    "max_rmsnorm_flat_bleed_exact_l1": 2.220446049250313e-15,
+    "pass": true
+  },
+  "G1_polarity0_holographic_relay_r4": {
+    "maze_radius": 4,
+    "maze_cells": 61,
+    "fair_naive_rand": {
+      "find_rate": 0.9333,
+      "mean_found_tick": 43.15,
+      "mean_steps": 162.85,
+      "mean_dead_hits": 61.11,
+      "mean_redundant_dead": 49.08,
+      "mean_false_nogood_blocks": 0.0,
+      "max_rmsnorm_flat_bleed": 0.0,
+      "l1_hit_share_pct": 0.0,
+      "mean_l2_spills": 0.0
+    },
+    "holographic_S_jungle_l1_l2": {
+      "find_rate": 0.9933,
+      "mean_found_tick": 26.24,
+      "mean_steps": 95.21,
+      "mean_dead_hits": 12.8,
+      "mean_redundant_dead": 0.15,
+      "mean_false_nogood_blocks": 0.0,
+      "max_rmsnorm_flat_bleed": 2.220446049250313e-15,
+      "l1_hit_share_pct": 91.14,
+      "mean_l2_spills": 0.69
+    },
+    "redundant_dead_cut_pct": 99.69,
+    "step_speedup_x": 1.71,
+    "pass": true
+  },
+  "G2_polarity1_inverted_avoid_non_nogoods": {
+    "n_partially_mapped_hex_manifolds": 150,
+    "step_budget": 60,
+    "polarity0_standard_sprinter": {
+      "mean_discovery_rate": 0.8256,
+      "mean_steps_used": 59.0,
+      "mean_steps_wasted_on_known_safe": 49.05
+    },
+    "polarity1_inverted_avoid_known_non_nogoods": {
+      "mean_discovery_rate": 0.9944,
+      "mean_steps_used": 39.51,
+      "mean_steps_wasted_on_known_safe": 26.01
+    },
+    "discovery_gain_pp": 16.88,
+    "safe_retread_reduction_pct": 46.97,
+    "pass": true
+  },
+  "G3_G4_honest_overflow_wall_r6_l1_vs_l1l2": {
+    "maze_radius": 6,
+    "maze_cells": 127,
+    "fair_naive_rand": {
+      "find_rate": 0.475,
+      "mean_found_tick": 164.09,
+      "mean_steps": 645.48,
+      "mean_dead_hits": 251.79,
+      "mean_redundant_dead": 229.28,
+      "mean_false_nogood_blocks": 0.0,
+      "max_rmsnorm_flat_bleed": 0.0,
+      "l1_hit_share_pct": 0.0,
+      "mean_l2_spills": 0.0
+    },
+    "overloaded_l1_only_TRAP": {
+      "find_rate": 0.5125,
+      "mean_found_tick": 151.1,
+      "mean_steps": 586.27,
+      "mean_dead_hits": 172.78,
+      "mean_redundant_dead": 150.9,
+      "mean_false_nogood_blocks": 970.17,
+      "max_rmsnorm_flat_bleed": 0.06577481860169598,
+      "l1_hit_share_pct": 0.0,
+      "mean_l2_spills": 0.0
+    },
+    "exact_l1_ring_plus_l2_spill": {
+      "find_rate": 0.9375,
+      "mean_found_tick": 94.66,
+      "mean_steps": 369.11,
+      "mean_dead_hits": 26.48,
+      "mean_redundant_dead": 0.17,
+      "mean_false_nogood_blocks": 0.0,
+      "max_rmsnorm_flat_bleed": 2.220446049250313e-15,
+      "l1_hit_share_pct": 49.58,
+      "mean_l2_spills": 10.9
+    },
+    "pass": true
+  },
+  "all_4_gates_pass": true
+}
