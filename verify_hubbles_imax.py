@@ -23,6 +23,7 @@ EXPERIMENTS = [
     ("experiments/exp05_counterflow_nogood_relay.py", "results/exp05_counterflow_nogood_relay.json"),
     ("experiments/exp06_holographic_visor_relay_l1_l2.py", "results/exp06_holographic_visor_relay_l1_l2.json"),
     ("experiments/exp07_dosa_knee_dials_belnap.py", "results/exp07_dosa_knee_dials_belnap.json"),
+    ("experiments/exp08_miniature_flea_imax_rtl_sim.py", "results/exp08_miniature_flea_imax_rtl_sim.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -49,7 +50,7 @@ def verify_hygiene():
             continue
         if ".git" in p.parts or p.name == "verify_hubbles_imax.py":
             continue
-        if p.suffix in {".py", ".md", ".json", ".txt", ".csv"} or p.name in {"LICENSE", ".gitignore"}:
+        if p.suffix in {".py", ".md", ".json", ".txt", ".csv", ".h", ".c", ".v"} or p.name in {"LICENSE", ".gitignore"}:
             txt = p.read_text(errors="ignore").lower()
             for tok in BANNED_TOKENS:
                 if tok in txt:
@@ -110,6 +111,18 @@ def verify_results():
     d7 = json.loads((ROOT / EXPERIMENTS[6][1]).read_text())
     assert d7["certifies_zero_unknowns"] is False
     assert d7["gates"]["all_4_gates_pass"] is True
+
+    # exp08
+    d8 = json.loads((ROOT / EXPERIMENTS[7][1]).read_text())
+    assert d8["certifies_zero_unknowns"] is False
+    assert d8["all_gates_pass"] is True
+    assert d8["c99_vs_numpy_bit_exact_parity"] is True
+    assert d8["hardware_budget"]["hardware_multipliers"] == 0
+    if d8["verilog_rtl_simulation"] is not None:
+        assert d8["three_way_c99_numpy_verilog_bit_exact_parity"] is True
+    if d8["yosys_synthesis"] is not None:
+        assert d8["yosys_synthesis"]["exact_ff_match_c99_vs_yosys"] is True
+        assert d8["yosys_synthesis"]["zero_hardware_multipliers_proven"] is True
 
 
 def verify_strict_sums():

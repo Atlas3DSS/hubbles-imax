@@ -1,0 +1,103 @@
+{
+  "experiment": "exp08_miniature_flea_imax_rtl_sim",
+  "certifies_zero_unknowns": false,
+  "wall_s": 9.683,
+  "c99_compiler_flags": "-std=c99 -O3 -Wall -Wextra -Werror -pedantic",
+  "c99_testbench_results": {
+    "c99_pure_iso_pedantic": true,
+    "hardware_multipliers_used": 0,
+    "flip_flop_bits_total": 532,
+    "dot_checksum_160k": 327648896,
+    "ns_per_16ch_downcast_c99": 151.16,
+    "G0_hadamard16_160k_exact": true,
+    "G1_belnap_32case_truth_table_exact": true,
+    "G2_l1_ring16_and_16_l2_evictions_exact": true,
+    "G3_golomb_1_3_5_12_taps_and_seamplank_exact": true,
+    "G4_counterflow_d2_overshoot_h1_h2_h3": [
+      0,
+      1,
+      2
+    ],
+    "G4_counterflow_kinematic_exact": true,
+    "all_5_c99_gates_pass": true
+  },
+  "python_numpy_checksum_160k": 327648896,
+  "c99_vs_numpy_bit_exact_parity": true,
+  "verilog_rtl_simulation": {
+    "verilog_simulator": "iverilog-12.0",
+    "dot_checksum_160k": 327648896,
+    "G0_hadamard16_160k_exact": true,
+    "G1_belnap_32case_truth_table_exact": true,
+    "G2_l1_ring16_and_16_l2_evictions_exact": true,
+    "G3_golomb_1_3_5_12_taps_and_seamplank_exact": true,
+    "G4_counterflow_d2_overshoot_h1_h2_h3": [
+      0,
+      1,
+      2
+    ],
+    "G4_counterflow_kinematic_exact": true,
+    "G5_toggle_off_zero_exact": true,
+    "all_verilog_gates_pass": true
+  },
+  "three_way_c99_numpy_verilog_bit_exact_parity": true,
+  "yosys_synthesis": {
+    "yosys_version": "Yosys 0.33 (git sha1 2584903a060)",
+    "top_module": "flea_imax_top",
+    "ice40_fpga_synth": {
+      "SB_DFFER": 532,
+      "SB_LUT4": 1293,
+      "SB_CARRY": 340,
+      "SB_MAC16_multipliers": 0,
+      "total_cells": 2165,
+      "ice40up5k_lut4_util_pct": 24.49,
+      "ice40up5k_dff_util_pct": 10.08
+    },
+    "cmos2_stdcell_synth": {
+      "total_cells": 6057,
+      "flip_flops": 532,
+      "multipliers": 0,
+      "cells_by_type": {
+        "$_DFFE_PN0P_": 532,
+        "$_NAND_": 2507,
+        "$_NOR_": 2236,
+        "$_NOT_": 782
+      },
+      "per_submodule": {
+        "flea_belnap_visor": {
+          "num_cells": 21,
+          "cells_by_type": {
+            "$_NAND_": 8,
+            "$_NOR_": 8,
+            "$_NOT_": 5
+          }
+        },
+        "flea_hadamard16_downcast": {
+          "num_cells": 3308,
+          "cells_by_type": {
+            "$_NAND_": 1389,
+            "$_NOR_": 1546,
+            "$_NOT_": 373
+          }
+        },
+        "flea_imax_core": {
+          "num_cells": 2728,
+          "cells_by_type": {
+            "$_DFFE_PN0P_": 532,
+            "$_NAND_": 1110,
+            "$_NOR_": 682,
+            "$_NOT_": 404
+          }
+        }
+      }
+    },
+    "exact_ff_match_c99_vs_yosys": true,
+    "zero_hardware_multipliers_proven": true
+  },
+  "hardware_budget": {
+    "flip_flop_bits_exact": 532,
+    "sram_bytes_equivalent": 66.5,
+    "hardware_multipliers": 0,
+    "measured_fit_note": "Yosys-verified: 532 flip-flops, 0 multipliers; 1293 SB_LUT4 (24.49% of iCE40UP5K) or 6057 CMOS-2 standard cells."
+  },
+  "all_gates_pass": true
+}
