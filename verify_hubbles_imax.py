@@ -34,6 +34,7 @@ EXPERIMENTS = [
     ("experiments/exp16_cattle_chute_prefill_sieve.py", "results/exp16_cattle_chute_prefill_sieve.json"),
     ("experiments/exp17_lwr_traffic_shockwave_and_cusum.py", "results/exp17_lwr_traffic_shockwave_and_cusum.json"),
     ("experiments/exp18_dicke_switch_differential_capture_trap.py", "results/exp18_dicke_switch_differential_capture_trap.json"),
+    ("experiments/exp19_collapsible_cube_belnap_tlpq_unfolder.py", "results/exp19_collapsible_cube_belnap_tlpq_unfolder.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -211,6 +212,17 @@ def verify_results():
     if d18["yosys_synthesis"] is not None:
         assert d18["yosys_synthesis"]["hardware_multipliers"] == 0
         assert d18["yosys_synthesis"]["flip_flops"] == 8
+
+    # exp19
+    d19 = json.loads((ROOT / EXPERIMENTS[18][1]).read_text())
+    assert d19["certifies_zero_unknowns"] is False
+    assert d19["gates"]["all_5_gates_pass"] is True
+    assert d19["verilog_vs_python_exact_parity"] is True
+    assert d19["python_rtl_2000ticks"]["toggle_off_viol"] == 0
+    assert d19["python_rtl_2000ticks"]["safety_viol"] == 0
+    if d19["yosys_synthesis"] is not None:
+        assert d19["yosys_synthesis"]["hardware_multipliers"] == 0
+        assert d19["yosys_synthesis"]["flip_flops"] == 6
 
 
 def verify_strict_sums():

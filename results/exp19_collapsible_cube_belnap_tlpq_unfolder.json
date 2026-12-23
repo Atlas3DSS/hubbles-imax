@@ -1,0 +1,98 @@
+{
+  "experiment": "exp19_collapsible_cube_belnap_tlpq_unfolder",
+  "certifies_zero_unknowns": false,
+  "wall_s": 0.798,
+  "python_rtl_2000ticks": {
+    "ticks": 2000,
+    "toggle_off_viol": 0,
+    "safety_viol": 0,
+    "jitter_switches": 0,
+    "high_q_deep": 380,
+    "tight_flat": 296,
+    "checksum": 425476
+  },
+  "verilog_rtl_2000ticks": {
+    "ticks": 2000,
+    "toggle_off_viol": 0,
+    "safety_viol": 0,
+    "jitter_switches": 0,
+    "high_q_deep": 380,
+    "tight_flat": 296,
+    "checksum": 425476
+  },
+  "verilog_vs_python_exact_parity": true,
+  "yosys_synthesis": {
+    "module": "flea_tlpq_belnap_unfolder",
+    "clock_cycles": 1,
+    "flip_flops": 6,
+    "cmos2_flip_flops": 6,
+    "hardware_multipliers": 0,
+    "ice40_SB_LUT4": 49,
+    "ice40_SB_CARRY": 11,
+    "cmos2_comb_gates": 170,
+    "cmos2_comb_by_type": {
+      "$_NAND_": 71,
+      "$_NOR_": 78,
+      "$_NOT_": 21
+    }
+  },
+  "G1_G2_collapsible_cube_and_tlpq_pareto": {
+    "full_unrolled_6face_sram_bytes": 2304,
+    "face3_cliff_mse_naive_flat_smear": 0.216064,
+    "face3_cliff_mse_sheaf_fission_tear": 0.00762,
+    "face3_cliff_error_reduction_x": 28.35,
+    "tlpq_pareto_tiers": {
+      "TIGHT_TLP_COLLAPSED": {
+        "mean_mse": 0.021861,
+        "mean_active_sram_bytes": 88.35,
+        "sram_reduction_vs_full_unrolled_x": 26.078,
+        "mean_compute_ops": 76.97,
+        "hard_nogood_escapes": 0,
+        "contradiction_seam_smears": 0
+      },
+      "BALANCED_MDL": {
+        "mean_mse": 0.018206,
+        "mean_active_sram_bytes": 99.89,
+        "sram_reduction_vs_full_unrolled_x": 23.065,
+        "mean_compute_ops": 92.36,
+        "hard_nogood_escapes": 0,
+        "contradiction_seam_smears": 0
+      },
+      "HIGH_Q_DEEP": {
+        "mean_mse": 0.001449,
+        "mean_active_sram_bytes": 210.51,
+        "sram_reduction_vs_full_unrolled_x": 10.945,
+        "mean_compute_ops": 264.92,
+        "hard_nogood_escapes": 0,
+        "contradiction_seam_smears": 0
+      }
+    },
+    "tight_vs_highq_compute_ratio": 0.2905
+  },
+  "G3_honest_tlpq_jitter_thrash_vs_hysteresis": {
+    "n_ticks": 1000,
+    "naive_zero_hysteresis_switches": 500,
+    "schmitt_hysteresis_switches": 78,
+    "thrash_reduction_x": 6.41,
+    "naive_total_latency_units": 1952.8,
+    "hysteresis_total_latency_units": 1283.0,
+    "latency_overhead_saved_pct": 34.3
+  },
+  "G4_honest_chart_handoff_seam_bleed_vs_sheaf_glue": {
+    "gt_smooth_step": 0.00789,
+    "naive_hard_tangent_swap_jump": 0.065,
+    "sheaf_glued_c1_overlap_jump": 0.00814,
+    "hard_jump_vs_gt_ratio": 8.235,
+    "glued_jump_vs_gt_ratio": 1.031,
+    "boundary_artifact_reduction_x": 7.99,
+    "rule": "Apply C1 sheaf glue g_AB across smooth (1,0) chart handoffs; strictly disable glue across (1,1) OP_POP_NUL tear seams."
+  },
+  "gates": {
+    "G0_verilog_2000tick_parity_0mul_6ff_and_0_safety_override": true,
+    "G1_collapsible_cube_sram_savings_and_face3_fission": true,
+    "G2_live_tlpq_pareto_monotonic_quality_vs_compute": true,
+    "G3_honest_jitter_thrash_wall_damped_by_hysteresis": true,
+    "G4_honest_chart_seam_jump_healed_by_sheaf_glue": true,
+    "all_5_gates_pass": true
+  }
+}
