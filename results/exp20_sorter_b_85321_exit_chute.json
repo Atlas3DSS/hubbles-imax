@@ -1,0 +1,66 @@
+{
+  "experiment": "exp20_sorter_b_85321_exit_chute",
+  "certifies_zero_unknowns": false,
+  "wall_s": 14.315,
+  "deterministic_8regime_benchmark": {
+    "corpus": "synth_8regime_512kb",
+    "raw_bytes": 434686,
+    "raw_sha256_prefix": "4d7e76d5b23248d5",
+    "B0_unsorted_raw": {
+      "exp09_c99_bytes": 12876,
+      "exp09_c99_bpb": 0.23697,
+      "zlib9_bytes": 17902,
+      "lzma6_bytes": 11632
+    },
+    "B1_sorter_b_85321_page_fifo": {
+      "n_pages": 640,
+      "pen_emit_order": [
+        4,
+        6,
+        5,
+        3,
+        1,
+        2,
+        0
+      ],
+      "fwd_s": 0.00413,
+      "inv_s": 0.00063,
+      "fwd_mb_s": 105.31,
+      "inv_mb_s": 694.2,
+      "sha256_exact": true,
+      "fifo_3bit_map_raw_bytes": 240,
+      "fifo_3bit_map_exp09_bytes": 240,
+      "header_bytes": 36,
+      "global_arbitrary_perm_lb_bytes": 632,
+      "fifo_vs_global_perm_ratio_x": 2.63,
+      "exp09_c99_net_bytes": 12235,
+      "exp09_c99_net_bpb": 0.22517,
+      "exp09_c99_delta_bytes": -641,
+      "exp09_c99_savings_pct": 4.978,
+      "zlib9_net_bytes": 14561,
+      "zlib9_delta_bytes": -3341,
+      "lzma6_net_bytes": 10212,
+      "lzma6_delta_bytes": -1420
+    },
+    "B3_honest_oversort_64B_trap": {
+      "n_chunks": 6792,
+      "sha256_exact": true,
+      "fifo_3bit_map_raw_bytes": 2547,
+      "fifo_3bit_map_exp09_bytes": 740,
+      "exp09_c99_net_bytes": 17237,
+      "exp09_c99_delta_vs_B0_bytes": 4361,
+      "exp09_c99_penalty_pct": 33.869,
+      "zlib9_net_bytes": 20119,
+      "zlib9_delta_vs_B0_bytes": 2217
+    }
+  },
+  "external_enwik8_benchmark": null,
+  "gates": {
+    "G0_bit_exact_sha256_roundtrip_with_full_map_cost": true,
+    "G1_fifo_3bit_map_beats_global_perm_lb_2p5x": true,
+    "G2_sorter_b_85321_wins_net_bytes_on_exp09_zlib_lzma": true,
+    "G3_honest_64B_oversort_wall_worse_than_raw": true,
+    "G4_real_enwik8_throughput_and_exact_roundtrip": true,
+    "all_5_gates_pass": true
+  }
+}

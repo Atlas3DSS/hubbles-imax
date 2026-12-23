@@ -35,6 +35,7 @@ EXPERIMENTS = [
     ("experiments/exp17_lwr_traffic_shockwave_and_cusum.py", "results/exp17_lwr_traffic_shockwave_and_cusum.json"),
     ("experiments/exp18_dicke_switch_differential_capture_trap.py", "results/exp18_dicke_switch_differential_capture_trap.json"),
     ("experiments/exp19_collapsible_cube_belnap_tlpq_unfolder.py", "results/exp19_collapsible_cube_belnap_tlpq_unfolder.json"),
+    ("experiments/exp20_sorter_b_85321_exit_chute.py", "results/exp20_sorter_b_85321_exit_chute.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -223,6 +224,13 @@ def verify_results():
     if d19["yosys_synthesis"] is not None:
         assert d19["yosys_synthesis"]["hardware_multipliers"] == 0
         assert d19["yosys_synthesis"]["flip_flops"] == 6
+
+    # exp20
+    d20 = json.loads((ROOT / EXPERIMENTS[19][1]).read_text())
+    assert d20["certifies_zero_unknowns"] is False
+    assert d20["gates"]["all_5_gates_pass"] is True
+    assert d20["deterministic_8regime_benchmark"]["B1_sorter_b_85321_page_fifo"]["sha256_exact"] is True
+    assert d20["deterministic_8regime_benchmark"]["B1_sorter_b_85321_page_fifo"]["exp09_c99_delta_bytes"] < 0
 
 
 def verify_strict_sums():
