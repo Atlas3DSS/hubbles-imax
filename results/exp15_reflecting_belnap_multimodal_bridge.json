@@ -1,0 +1,106 @@
+{
+  "experiment": "exp15_reflecting_belnap_multimodal_bridge",
+  "certifies_zero_unknowns": false,
+  "wall_s": 1.242,
+  "toggle_off_diff": 0.0,
+  "reference_citation": {
+    "paper": "Guo, Litman, Sornwanee, Blanchet & Ermon (2026), arXiv:2608.27885 (BIT, CC BY 4.0)",
+    "code_license_guard": "github.com/gabeguo/bit_diffusion has LICENSE=None -> clean-room mathematical implementation only, zero external code imported."
+  },
+  "G0_G1_bridge_comparison": {
+    "deterministic_flow_ode": {
+      "mode0_frac": 0.0,
+      "mode1_frac": 0.0,
+      "valid_target_hit_rate": 0.0,
+      "bimodal_balance": 0.0,
+      "any_step_nogood_violation_rate": 1.0,
+      "endpoint_nogood_violation_rate": 1.0,
+      "skorokhod_bounces": 0,
+      "locked_op_roll_max_bleed": 0.0,
+      "mean_dist_to_nearest_mode": 1.30068
+    },
+    "unconstrained_bit_sde": {
+      "mode0_frac": 0.49667,
+      "mode1_frac": 0.49833,
+      "valid_target_hit_rate": 0.995,
+      "bimodal_balance": 0.99333,
+      "any_step_nogood_violation_rate": 0.34333,
+      "endpoint_nogood_violation_rate": 0.0,
+      "skorokhod_bounces": 0,
+      "locked_op_roll_max_bleed": 1.98554,
+      "mean_dist_to_nearest_mode": 0.2083
+    },
+    "reflecting_belnap_skorokhod_sde": {
+      "mode0_frac": 0.52667,
+      "mode1_frac": 0.47167,
+      "valid_target_hit_rate": 0.99833,
+      "bimodal_balance": 0.94333,
+      "any_step_nogood_violation_rate": 0.0,
+      "endpoint_nogood_violation_rate": 0.0,
+      "skorokhod_bounces": 555,
+      "locked_op_roll_max_bleed": 0.0,
+      "mean_dist_to_nearest_mode": 0.20932
+    }
+  },
+  "G2_appendix_e_alignment_step_sweep": {
+    "steps_8": {
+      "misaligned_mean_err": 0.5378,
+      "misaligned_hit_rate": 0.5567,
+      "aligned_flea_mean_err": 0.2978,
+      "aligned_flea_hit_rate": 0.9233,
+      "aligned_nogood_violations": 0.0
+    },
+    "steps_16": {
+      "misaligned_mean_err": 0.4042,
+      "misaligned_hit_rate": 0.7717,
+      "aligned_flea_mean_err": 0.2331,
+      "aligned_flea_hit_rate": 0.985,
+      "aligned_nogood_violations": 0.0
+    },
+    "steps_32": {
+      "misaligned_mean_err": 0.302,
+      "misaligned_hit_rate": 0.9167,
+      "aligned_flea_mean_err": 0.1979,
+      "aligned_flea_hit_rate": 0.9983,
+      "aligned_nogood_violations": 0.0
+    },
+    "steps_64": {
+      "misaligned_mean_err": 0.2452,
+      "misaligned_hit_rate": 0.9783,
+      "aligned_flea_mean_err": 0.1844,
+      "aligned_flea_hit_rate": 1.0,
+      "aligned_nogood_violations": 0.0
+    },
+    "steps_256": {
+      "misaligned_mean_err": 0.1969,
+      "misaligned_hit_rate": 0.9983,
+      "aligned_flea_mean_err": 0.1748,
+      "aligned_flea_hit_rate": 1.0,
+      "aligned_nogood_violations": 0.0
+    }
+  },
+  "G3_reverse_i2t_grammar_bracket": {
+    "n_sequences": 800,
+    "reverse_sde_noise_std": 0.58,
+    "unconstrained_bit_h2_exact_acc": 0.3588,
+    "unconstrained_bit_h2_illegal_token_rate": 0.5675,
+    "constrained_grammar_bracket_exact_acc": 0.8275,
+    "constrained_grammar_bracket_illegal_token_rate": 0.0,
+    "exact_acc_gain_pp": 46.88
+  },
+  "G4_honest_disconnected_barrier_wall": {
+    "illegal_barrier_crossings": 0,
+    "wall_bounces": 441,
+    "reachable_mode0_rate": 1.0,
+    "walled_off_mode1_rate": 0.0,
+    "honest_wall_note": "Skorokhod reflection guarantees 0 illegal barrier crossings, so a topologically disconnected mode is unreachable (0.0%) and surfaces as an honest OP_POP_NUL stall."
+  },
+  "gates": {
+    "G0_ode_collapses_while_sde_preserves_bimodality": true,
+    "G1_belnap_skorokhod_zero_nogood_and_zero_locked_bleed": true,
+    "G2_appendix_e_aligned_16steps_beats_misaligned_64steps": true,
+    "G3_reverse_i2t_grammar_bracket_zero_illegal_and_higher_acc": true,
+    "G4_honest_disconnected_barrier_zero_tunneling": true,
+    "all_5_gates_pass": true
+  }
+}

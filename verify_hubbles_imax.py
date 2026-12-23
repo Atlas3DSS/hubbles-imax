@@ -30,6 +30,7 @@ EXPERIMENTS = [
     ("experiments/exp12_flea_hybrid_wht_and_reverse_gen.py", "results/exp12_flea_hybrid_wht_and_reverse_gen.json"),
     ("experiments/exp13_constrained_grammar_5tuple_tetrachromat.py", "results/exp13_constrained_grammar_5tuple_tetrachromat.json"),
     ("experiments/exp14_deartifact_cdf53_lifting_and_seam_heal.py", "results/exp14_deartifact_cdf53_lifting_and_seam_heal.json"),
+    ("experiments/exp15_reflecting_belnap_multimodal_bridge.py", "results/exp15_reflecting_belnap_multimodal_bridge.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -167,6 +168,12 @@ def verify_results():
     assert d14["gates"]["all_5_gates_pass"] is True
     assert d14["compression_before_vs_after"]["hardware_multipliers"] == 0
     assert d14["compression_before_vs_after"]["exp09_roundtrip_bit_exact"] is True
+
+    # exp15
+    d15 = json.loads((ROOT / EXPERIMENTS[14][1]).read_text())
+    assert d15["certifies_zero_unknowns"] is False
+    assert d15["toggle_off_diff"] == 0.0
+    assert d15["gates"]["all_5_gates_pass"] is True
 
 
 def verify_strict_sums():
