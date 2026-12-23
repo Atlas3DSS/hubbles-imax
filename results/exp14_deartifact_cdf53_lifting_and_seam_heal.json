@@ -1,0 +1,56 @@
+{
+  "experiment": "exp14_deartifact_cdf53_lifting_and_seam_heal",
+  "certifies_zero_unknowns": false,
+  "wall_s": 14.665,
+  "raw_rgb_bytes": 196608,
+  "root_cause_blockiness_8px_ratio": {
+    "ground_truth": 1.0358,
+    "raw_quadtree_scaffold_root_cause": 3.5488,
+    "deblocked_quadtree_scaffold_0B": 1.8975,
+    "before_exp12_8x8_wht": 1.2544,
+    "after_deblocked_scaffold_plus_cdf53": 1.0962,
+    "after_pure_global_cdf53_zeromul": 1.0474,
+    "after_continuous_ll_reverse_fur": 1.0177
+  },
+  "compression_before_vs_after": {
+    "before_exp12_wht_bytes": 19964,
+    "before_exp12_wht_psnr_dB": 30.116,
+    "after_deblocked_hybrid_cdf53_bytes": 20662,
+    "after_deblocked_hybrid_cdf53_psnr_dB": 30.342,
+    "after_pure_global_cdf53_exp09_bytes": 17935,
+    "after_pure_global_cdf53_zlib9_bytes": 19236,
+    "after_pure_global_cdf53_psnr_dB": 32.182,
+    "psnr_gain_pure_cdf53_over_wht_dB": 2.067,
+    "cdf53_nonzero_frac": 0.1142,
+    "hardware_multipliers": 0,
+    "exp09_roundtrip_bit_exact": true,
+    "matched_byte_jpeg_q": 78,
+    "matched_byte_jpeg_bytes": 17908,
+    "matched_byte_jpeg_psnr_dB": 31.799,
+    "remaining_gap_jpeg_minus_cdf53_dB": -0.383,
+    "pct_of_exp11_jpeg_gap_closed": 106.16
+  },
+  "reverse_fur_cdf53_smooth": {
+    "continuous_ll_scaffold_bytes": 1214,
+    "wavelet_energy_prior_bytes": 9,
+    "total_reverse_program_bytes": 1227,
+    "psnr_dB": 21.331,
+    "blockiness_8px_ratio": 1.0177
+  },
+  "exp13_gap_healing_before_vs_after": {
+    "before_exp13_gap_psnr_dB": 14.664,
+    "before_exp13_material_bleed": 0.064,
+    "after_mirror_poisson_gap_psnr_dB": 16.405,
+    "after_mirror_poisson_material_bleed": 0.0776,
+    "bilateral_mirror_shifts_selected": 4,
+    "poisson_iterations_zeromul": 28
+  },
+  "gates": {
+    "G0_cdf53_eliminates_8x8_blockiness_vs_wht": true,
+    "G1_deblocking_and_continuous_ll_kill_scaffold_blockiness": true,
+    "G2_cdf53_beats_wht_and_closes_over_80pct_of_jpeg_gap": true,
+    "G3_zeromul_exp09_cdf53_roundtrip_bit_exact": true,
+    "G4_mirror_poisson_heals_gaps_and_uses_mirror": true,
+    "all_5_gates_pass": true
+  }
+}
