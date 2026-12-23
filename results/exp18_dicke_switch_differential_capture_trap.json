@@ -1,0 +1,75 @@
+{
+  "experiment": "exp18_dicke_switch_differential_capture_trap",
+  "certifies_zero_unknowns": false,
+  "wall_s": 0.865,
+  "python_dicke_2400ticks": {
+    "ticks": 2400,
+    "toggle_off_viol": 0,
+    "dc_false_locks": 0,
+    "chatter_drops": 0,
+    "captures": 2,
+    "evicts": 1,
+    "recapture_locked": 397,
+    "checksum": 3559998
+  },
+  "verilog_dicke_2400ticks": {
+    "ticks": 2400,
+    "toggle_off_viol": 0,
+    "dc_false_locks": 0,
+    "chatter_drops": 0,
+    "captures": 2,
+    "evicts": 1,
+    "recapture_locked": 397,
+    "checksum": 3559998
+  },
+  "verilog_vs_python_exact_parity": true,
+  "yosys_synthesis": {
+    "module": "flea_dicke_capture_trap",
+    "clock_cycles": 1,
+    "flip_flops": 8,
+    "cmos2_flip_flops": 8,
+    "hardware_multipliers": 0,
+    "ice40_SB_LUT4": 161,
+    "ice40_SB_CARRY": 73,
+    "cmos2_comb_gates": 526,
+    "cmos2_comb_by_type": {
+      "$_NAND_": 232,
+      "$_NOR_": 212,
+      "$_NOT_": 82
+    }
+  },
+  "G1_G2_dicke_dc_cancel_and_hysteresis": {
+    "bare_1bit_xor_noise_false_lock_rate": 0.488,
+    "static_unchopped_dc_bias_false_lock_rate": 0.9955,
+    "undamped_random_walk_dicke_false_lock_rate_TRAP": 0.819,
+    "leaky_rc_dicke_switched_dc_bias_false_lock_rate": 0.0,
+    "noisy_outer_8_5_chatter_1000ticks": {
+      "glitch_rate": 0.2,
+      "zero_hysteresis_thrash_drops": 151,
+      "dicke_hysteresis_false_drops": 1
+    }
+  },
+  "G3_inverted_triangle_8_5_3_1_funnel": {
+    "n_ticks": 10000,
+    "incoming_target_density": 0.2,
+    "open_round_robin_lane1_target_rate": 0.2009,
+    "inverted_triangle_8_5_3_1_lane1_target_rate": 0.8112,
+    "target_concentration_gain_x": 4.038,
+    "nontarget_bleed_into_locked_funnel": 0
+  },
+  "G4_honest_chop_alias_wall_and_lfsr_fix": {
+    "n_ticks": 1000,
+    "periodic_dicke_spoof_lock_rate": 0.991,
+    "lfsr_spread_dicke_spoof_lock_rate": 0.019,
+    "lfsr_spread_dicke_real_target_lock_tick": 12,
+    "engineering_lesson": "Periodic Dicke chopping (0,1,0,1) is 99.1% spoofed by a synchronized chop-frequency jammer; driving chop_phase from a 1-bit LFSR spread-spectrum sequence + zero-multiplier RC leak cuts spoof locks 52x (to 1.9%, bounded by finite-window processing gain G_p ~ tau=8) while locking onto real synced precursors cleanly in 12 ticks."
+  },
+  "gates": {
+    "G0_verilog_2400tick_parity_and_0mul_8ff_synth": true,
+    "G1_dicke_cancels_dc_bias_vs_xor_and_static_collapse": true,
+    "G2_natural_dicke_hysteresis_eliminates_8_5_chatter": true,
+    "G3_inverted_triangle_funnel_concentrates_target_3p5x": true,
+    "G4_honest_periodic_alias_wall_fixed_by_lfsr_chopping": true,
+    "all_5_gates_pass": true
+  }
+}

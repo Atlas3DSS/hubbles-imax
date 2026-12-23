@@ -33,6 +33,7 @@ EXPERIMENTS = [
     ("experiments/exp15_reflecting_belnap_multimodal_bridge.py", "results/exp15_reflecting_belnap_multimodal_bridge.json"),
     ("experiments/exp16_cattle_chute_prefill_sieve.py", "results/exp16_cattle_chute_prefill_sieve.json"),
     ("experiments/exp17_lwr_traffic_shockwave_and_cusum.py", "results/exp17_lwr_traffic_shockwave_and_cusum.json"),
+    ("experiments/exp18_dicke_switch_differential_capture_trap.py", "results/exp18_dicke_switch_differential_capture_trap.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -199,6 +200,17 @@ def verify_results():
     if d17["yosys_synthesis"] is not None:
         assert d17["yosys_synthesis"]["hardware_multipliers"] == 0
         assert d17["yosys_synthesis"]["flip_flops"] == 10
+
+    # exp18
+    d18 = json.loads((ROOT / EXPERIMENTS[17][1]).read_text())
+    assert d18["certifies_zero_unknowns"] is False
+    assert d18["gates"]["all_5_gates_pass"] is True
+    assert d18["verilog_vs_python_exact_parity"] is True
+    assert d18["python_dicke_2400ticks"]["toggle_off_viol"] == 0
+    assert d18["G1_G2_dicke_dc_cancel_and_hysteresis"]["leaky_rc_dicke_switched_dc_bias_false_lock_rate"] == 0.0
+    if d18["yosys_synthesis"] is not None:
+        assert d18["yosys_synthesis"]["hardware_multipliers"] == 0
+        assert d18["yosys_synthesis"]["flip_flops"] == 8
 
 
 def verify_strict_sums():
