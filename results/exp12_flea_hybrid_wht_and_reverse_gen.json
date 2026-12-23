@@ -1,0 +1,58 @@
+{
+  "experiment": "exp12_flea_hybrid_wht_and_reverse_gen",
+  "certifies_zero_unknowns": false,
+  "wall_s": 14.311,
+  "source_asset": "docs/assets/macaca_nigra_self_portrait_256.png",
+  "raw_rgb_bytes": 196608,
+  "coarse_flea_scaffold_only": {
+    "bytes": 8940,
+    "compression_ratio": 21.99,
+    "psnr_dB": 24.492,
+    "sheaf_cracks": 671,
+    "hf_laplacian_std": 30.176
+  },
+  "exp11_pure_flea_reference": {
+    "bytes": 18535,
+    "psnr_dB": 25.797
+  },
+  "hybrid_flea_plus_zeromul_2bit_wht": {
+    "scaffold_bytes": 8940,
+    "wht_2bit_residual_exp09_bytes": 11024,
+    "wht_2bit_residual_zlib9_bytes": 11802,
+    "total_compressed_bytes": 19964,
+    "compression_ratio": 9.85,
+    "psnr_dB": 30.116,
+    "gain_vs_pure_flea_dB": 4.318,
+    "wht_residual_nonzero_frac": 0.0713,
+    "exp09_residual_roundtrip_bit_exact": true,
+    "hardware_multipliers_in_residual_codec": 0,
+    "hf_laplacian_std": 49.627
+  },
+  "matched_byte_jpeg_external_control": {
+    "quality": 82,
+    "bytes": 20084,
+    "psnr_dB": 32.845,
+    "remaining_gap_jpeg_minus_hybrid_dB": 2.729,
+    "pct_of_prior_flea_jpeg_gap_closed": 56.06
+  },
+  "reverse_implosion_synthesis_demo": {
+    "stored_fur_residual_bytes": 0,
+    "scaffold_bytes": 8940,
+    "generative_wht_prior_bytes": 64,
+    "prng_seed_bytes": 4,
+    "total_generative_program_bytes": 9008,
+    "psnr_dB_expected_lower_under_perception_distortion": 23.523,
+    "hf_laplacian_std_ground_truth": 56.551,
+    "hf_laplacian_std_scaffold_only": 30.176,
+    "hf_laplacian_std_reverse_synth": 42.587,
+    "note": "Blau & Michaeli (2018) Perception-Distortion duality: synthesizing plausible fur from a 64 B WHT prior restores high-frequency fur energy without storing exact per-hair coordinates (so pixelwise MSE/PSNR stays near scaffold while visual micro-texture blooms strictly on Visor-active fur tiles)."
+  },
+  "gates": {
+    "G0_hybrid_2bit_wht_beats_pure_flea_by_2dB": true,
+    "G1_zeromul_exp09_residual_roundtrip_bit_exact": true,
+    "G2_total_bytes_compact_under_24KB": true,
+    "G3_reverse_synthesis_restores_high_freq_fur_energy": true,
+    "G4_honest_remaining_jpeg_gap_logged": true,
+    "all_5_gates_pass": true
+  }
+}
