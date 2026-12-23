@@ -1,0 +1,202 @@
+{
+  "experiment": "exp16_cattle_chute_prefill_sieve",
+  "certifies_zero_unknowns": false,
+  "wall_s": 1.308,
+  "python_ref_checksum_1024": 33230027,
+  "verilog_rtl_simulation": {
+    "verilog_cases_checked": 1280,
+    "nogood_escapes": 0,
+    "checksum_1024_active_cases": 33230027,
+    "all_verilog_cases_exact": true
+  },
+  "verilog_vs_python_exact_parity": true,
+  "yosys_synthesis": {
+    "module": "flea_cattle_chute_sieve",
+    "clock_cycles": 1,
+    "flip_flops": 0,
+    "hardware_multipliers": 0,
+    "ice40_SB_LUT4": 87,
+    "cmos2_total_gates": 200,
+    "cmos2_cells_by_type": {
+      "$_NAND_": 92,
+      "$_NOR_": 78,
+      "$_NOT_": 30
+    }
+  },
+  "G1_erlang_constant_flow_sweep": {
+    "p_ng_0.05": {
+      "S0_chutes_4_to_4": {
+        "gpu_utilization_pct": 94.959,
+        "bubble_tick_rate_emp": 0.18575,
+        "bubble_tick_rate_exact": 0.18549,
+        "standby_engage_rate": 0.0,
+        "nogood_escapes": 0
+      },
+      "S1_chutes_5_to_4": {
+        "gpu_utilization_pct": 99.456,
+        "bubble_tick_rate_emp": 0.0208,
+        "bubble_tick_rate_exact": 0.02259,
+        "standby_engage_rate": 0.1769,
+        "nogood_escapes": 0
+      },
+      "S2_chutes_6_to_4": {
+        "gpu_utilization_pct": 99.94,
+        "bubble_tick_rate_emp": 0.00235,
+        "bubble_tick_rate_exact": 0.00223,
+        "standby_engage_rate": 0.1827,
+        "nogood_escapes": 0
+      },
+      "S4_chutes_8_to_4": {
+        "gpu_utilization_pct": 99.996,
+        "bubble_tick_rate_emp": 0.0001,
+        "bubble_tick_rate_exact": 2e-05,
+        "standby_engage_rate": 0.1843,
+        "nogood_escapes": 0
+      }
+    },
+    "p_ng_0.10": {
+      "S0_chutes_4_to_4": {
+        "gpu_utilization_pct": 90.194,
+        "bubble_tick_rate_emp": 0.3382,
+        "bubble_tick_rate_exact": 0.3439,
+        "standby_engage_rate": 0.0,
+        "nogood_escapes": 0
+      },
+      "S1_chutes_5_to_4": {
+        "gpu_utilization_pct": 97.741,
+        "bubble_tick_rate_emp": 0.08095,
+        "bubble_tick_rate_exact": 0.08146,
+        "standby_engage_rate": 0.3061,
+        "nogood_escapes": 0
+      },
+      "S2_chutes_6_to_4": {
+        "gpu_utilization_pct": 99.53,
+        "bubble_tick_rate_emp": 0.01745,
+        "bubble_tick_rate_exact": 0.01585,
+        "standby_engage_rate": 0.3423,
+        "nogood_escapes": 0
+      },
+      "S4_chutes_8_to_4": {
+        "gpu_utilization_pct": 99.987,
+        "bubble_tick_rate_emp": 0.00045,
+        "bubble_tick_rate_exact": 0.00043,
+        "standby_engage_rate": 0.3489,
+        "nogood_escapes": 0
+      }
+    },
+    "p_ng_0.20": {
+      "S0_chutes_4_to_4": {
+        "gpu_utilization_pct": 79.972,
+        "bubble_tick_rate_emp": 0.592,
+        "bubble_tick_rate_exact": 0.5904,
+        "standby_engage_rate": 0.0,
+        "nogood_escapes": 0
+      },
+      "S1_chutes_5_to_4": {
+        "gpu_utilization_pct": 91.844,
+        "bubble_tick_rate_emp": 0.26295,
+        "bubble_tick_rate_exact": 0.26272,
+        "standby_engage_rate": 0.4687,
+        "nogood_escapes": 0
+      },
+      "S2_chutes_6_to_4": {
+        "gpu_utilization_pct": 97.096,
+        "bubble_tick_rate_emp": 0.09665,
+        "bubble_tick_rate_exact": 0.09888,
+        "standby_engage_rate": 0.5635,
+        "nogood_escapes": 0
+      },
+      "S4_chutes_8_to_4": {
+        "gpu_utilization_pct": 99.711,
+        "bubble_tick_rate_emp": 0.01025,
+        "bubble_tick_rate_exact": 0.01041,
+        "standby_engage_rate": 0.5889,
+        "nogood_escapes": 0
+      }
+    },
+    "p_ng_0.35": {
+      "S0_chutes_4_to_4": {
+        "gpu_utilization_pct": 65.186,
+        "bubble_tick_rate_emp": 0.81935,
+        "bubble_tick_rate_exact": 0.82149,
+        "standby_engage_rate": 0.0,
+        "nogood_escapes": 0
+      },
+      "S1_chutes_5_to_4": {
+        "gpu_utilization_pct": 78.136,
+        "bubble_tick_rate_emp": 0.57395,
+        "bubble_tick_rate_exact": 0.57158,
+        "standby_engage_rate": 0.5375,
+        "nogood_escapes": 0
+      },
+      "S2_chutes_6_to_4": {
+        "gpu_utilization_pct": 87.69,
+        "bubble_tick_rate_emp": 0.35335,
+        "bubble_tick_rate_exact": 0.35291,
+        "standby_engage_rate": 0.7208,
+        "nogood_escapes": 0
+      },
+      "S4_chutes_8_to_4": {
+        "gpu_utilization_pct": 96.674,
+        "bubble_tick_rate_emp": 0.1042,
+        "bubble_tick_rate_exact": 0.10609,
+        "standby_engage_rate": 0.8081,
+        "nogood_escapes": 0
+      }
+    },
+    "p_ng_0.65": {
+      "S0_chutes_4_to_4": {
+        "gpu_utilization_pct": 34.973,
+        "bubble_tick_rate_emp": 0.98645,
+        "bubble_tick_rate_exact": 0.98499,
+        "standby_engage_rate": 0.0,
+        "nogood_escapes": 0
+      },
+      "S1_chutes_5_to_4": {
+        "gpu_utilization_pct": 43.602,
+        "bubble_tick_rate_emp": 0.94765,
+        "bubble_tick_rate_exact": 0.94598,
+        "standby_engage_rate": 0.3398,
+        "nogood_escapes": 0
+      },
+      "S2_chutes_6_to_4": {
+        "gpu_utilization_pct": 51.766,
+        "bubble_tick_rate_emp": 0.885,
+        "bubble_tick_rate_exact": 0.88258,
+        "standby_engage_rate": 0.5657,
+        "nogood_escapes": 0
+      },
+      "S4_chutes_8_to_4": {
+        "gpu_utilization_pct": 66.651,
+        "bubble_tick_rate_emp": 0.70385,
+        "bubble_tick_rate_exact": 0.7064,
+        "standby_engage_rate": 0.8118,
+        "nogood_escapes": 0
+      }
+    }
+  },
+  "G2_fibonacci_8_5_3_1_cascade": {
+    "n_ticks": 10000,
+    "stage0_8slot_mean_survivors": 5.173,
+    "stage1_5slot_full_4wide_gpu_rate": 0.5949,
+    "stage2_3slot_nonempty_rate": 0.9866,
+    "stage3_1lane_verified_commit_rate": 0.9866,
+    "naive_1lane_no_chute_commit_rate": 0.4395,
+    "throughput_gain_vs_1lane": 2.245,
+    "nogood_escapes_to_commit": 0
+  },
+  "G3_causal_order_safety": {
+    "n_standby_swaps_tested": 1000,
+    "cross_lane_or_chunk_causal_violation_rate": 0.0,
+    "intra_sequence_token_swap_causal_violation_rate": 1.0,
+    "engineering_rule": "Standby valve swapping is strictly exact across independent batch requests, retrieval chunks, counterfactual runners, or multi-collar lanes; intra-sequence causal tokens must stall at chunk/branch boundaries."
+  },
+  "gates": {
+    "G0_verilog_1280case_parity_and_0mul_synth": true,
+    "G1_standby_valves_cut_gpu_bubbles_4x_and_20x_at_p10": true,
+    "G2_fibonacci_8_5_3_1_cascade_doubles_commit_throughput": true,
+    "G3_storm_saturation_raises_honest_backpressure_0_leaks": true,
+    "G4_causal_order_boundary_explicitly_verified": true,
+    "all_5_gates_pass": true
+  }
+}

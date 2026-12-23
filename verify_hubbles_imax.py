@@ -31,6 +31,7 @@ EXPERIMENTS = [
     ("experiments/exp13_constrained_grammar_5tuple_tetrachromat.py", "results/exp13_constrained_grammar_5tuple_tetrachromat.json"),
     ("experiments/exp14_deartifact_cdf53_lifting_and_seam_heal.py", "results/exp14_deartifact_cdf53_lifting_and_seam_heal.json"),
     ("experiments/exp15_reflecting_belnap_multimodal_bridge.py", "results/exp15_reflecting_belnap_multimodal_bridge.json"),
+    ("experiments/exp16_cattle_chute_prefill_sieve.py", "results/exp16_cattle_chute_prefill_sieve.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -174,6 +175,18 @@ def verify_results():
     assert d15["certifies_zero_unknowns"] is False
     assert d15["toggle_off_diff"] == 0.0
     assert d15["gates"]["all_5_gates_pass"] is True
+
+    # exp16
+    d16 = json.loads((ROOT / EXPERIMENTS[15][1]).read_text())
+    assert d16["certifies_zero_unknowns"] is False
+    assert d16["gates"]["all_5_gates_pass"] is True
+    assert d16["verilog_vs_python_exact_parity"] is True
+    if d16["verilog_rtl_simulation"] is not None:
+        assert d16["verilog_rtl_simulation"]["nogood_escapes"] == 0
+        assert d16["verilog_rtl_simulation"]["all_verilog_cases_exact"] is True
+    if d16["yosys_synthesis"] is not None:
+        assert d16["yosys_synthesis"]["hardware_multipliers"] == 0
+        assert d16["yosys_synthesis"]["flip_flops"] == 0
 
 
 def verify_strict_sums():
