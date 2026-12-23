@@ -24,6 +24,8 @@ EXPERIMENTS = [
     ("experiments/exp06_holographic_visor_relay_l1_l2.py", "results/exp06_holographic_visor_relay_l1_l2.json"),
     ("experiments/exp07_dosa_knee_dials_belnap.py", "results/exp07_dosa_knee_dials_belnap.json"),
     ("experiments/exp08_miniature_flea_imax_rtl_sim.py", "results/exp08_miniature_flea_imax_rtl_sim.json"),
+    ("experiments/exp09_flea_zero_mul_byte_predictor.py", "results/exp09_flea_zero_mul_byte_predictor.json"),
+    ("experiments/exp10_flea_image_visual.py", "results/exp10_flea_image_visual.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -123,6 +125,18 @@ def verify_results():
     if d8["yosys_synthesis"] is not None:
         assert d8["yosys_synthesis"]["exact_ff_match_c99_vs_yosys"] is True
         assert d8["yosys_synthesis"]["zero_hardware_multipliers_proven"] is True
+
+    # exp09
+    d9 = json.loads((ROOT / EXPERIMENTS[8][1]).read_text())
+    assert d9["certifies_zero_unknowns"] is False
+    assert d9["gates"]["all_5_gates_pass"] is True
+    assert d9["binary_zero_mul_audit"]["zero_mul_div_float_proven"] is True
+
+    # exp10
+    d10 = json.loads((ROOT / EXPERIMENTS[9][1]).read_text())
+    assert d10["certifies_zero_unknowns"] is False
+    assert d10["gates"]["all_5_gates_pass"] is True
+    assert d10["zeromul_lossless_2d_image_codec"]["A4_roundtrip_bit_exact"] is True
 
 
 def verify_strict_sums():

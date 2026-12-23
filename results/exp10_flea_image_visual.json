@@ -1,0 +1,53 @@
+{
+  "experiment": "exp10_flea_image_visual",
+  "certifies_zero_unknowns": false,
+  "wall_s": 5.724,
+  "image_dims": [
+    256,
+    256,
+    3
+  ],
+  "raw_rgb_bytes": 196608,
+  "frangible_mdl_flea_image": {
+    "compressed_bytes": 6350,
+    "compression_ratio_vs_raw": 30.96,
+    "psnr_all_dB": 25.522,
+    "psnr_structured_scene_dB": 33.437,
+    "psnr_prng_noise_wall_dB": 13.496,
+    "visor_tile_counts": {
+      "OP_ROLL_smooth_planes": 557,
+      "OP_POP_NUL_sheaf_cracks": 397,
+      "OP_BOUNCE_hole_cutouts": 33,
+      "OP_BLIND_PROBE_anti_dust_halts": 94,
+      "mdl_quad_splits": 339
+    }
+  },
+  "flat_dense_matched_bytes_baseline": {
+    "svd_rank": 2,
+    "compressed_bytes": 6144,
+    "psnr_all_dB": 17.204,
+    "psnr_structured_scene_dB": 17.867,
+    "flea_advantage_structured_dB": 15.57
+  },
+  "zeromul_lossless_2d_image_codec": {
+    "A0_order0_bpb": 1.73267,
+    "A1_contig_bpb": 1.24471,
+    "A2_planks_bpb": 1.19987,
+    "A3_l1_l2_match_bpb": 1.10331,
+    "A4_full_flea_belnap_bytes": 26988,
+    "A4_full_flea_belnap_bpb": 1.09814,
+    "A4_roundtrip_bit_exact": true,
+    "A5_float_control_ideal_bpb": 1.02835,
+    "zlib9_bytes": 28262,
+    "zlib9_bpb": 1.14998,
+    "savings_vs_zlib9_bytes": 1274
+  },
+  "gates": {
+    "G0_flea_beats_matched_byte_flat_dense_on_structure": true,
+    "G1_sheaf_fission_cracks_engaged": true,
+    "G2_anti_dust_mdl_halt_on_prng_noise": true,
+    "G3_zeromul_lossless_c99_image_roundtrip_exact": true,
+    "G4_zeromul_lossless_c99_beats_zlib9_on_2d_image": true,
+    "all_5_gates_pass": true
+  }
+}
