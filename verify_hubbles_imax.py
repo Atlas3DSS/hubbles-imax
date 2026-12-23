@@ -32,6 +32,7 @@ EXPERIMENTS = [
     ("experiments/exp14_deartifact_cdf53_lifting_and_seam_heal.py", "results/exp14_deartifact_cdf53_lifting_and_seam_heal.json"),
     ("experiments/exp15_reflecting_belnap_multimodal_bridge.py", "results/exp15_reflecting_belnap_multimodal_bridge.json"),
     ("experiments/exp16_cattle_chute_prefill_sieve.py", "results/exp16_cattle_chute_prefill_sieve.json"),
+    ("experiments/exp17_lwr_traffic_shockwave_and_cusum.py", "results/exp17_lwr_traffic_shockwave_and_cusum.json"),
 ]
 BANNED_TOKENS = [
     "/home/",
@@ -187,6 +188,17 @@ def verify_results():
     if d16["yosys_synthesis"] is not None:
         assert d16["yosys_synthesis"]["hardware_multipliers"] == 0
         assert d16["yosys_synthesis"]["flip_flops"] == 0
+
+    # exp17
+    d17 = json.loads((ROOT / EXPERIMENTS[16][1]).read_text())
+    assert d17["certifies_zero_unknowns"] is False
+    assert d17["gates"]["all_5_gates_pass"] is True
+    assert d17["verilog_vs_python_exact_parity"] is True
+    assert d17["python_cusum_2000ticks"]["toggle_off_violations"] == 0
+    assert d17["python_cusum_2000ticks"]["storm_false_mints"] == 0
+    if d17["yosys_synthesis"] is not None:
+        assert d17["yosys_synthesis"]["hardware_multipliers"] == 0
+        assert d17["yosys_synthesis"]["flip_flops"] == 10
 
 
 def verify_strict_sums():

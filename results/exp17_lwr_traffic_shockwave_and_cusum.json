@@ -1,0 +1,106 @@
+{
+  "experiment": "exp17_lwr_traffic_shockwave_and_cusum",
+  "certifies_zero_unknowns": false,
+  "wall_s": 0.729,
+  "python_cusum_2000ticks": {
+    "ticks": 2000,
+    "toggle_off_violations": 0,
+    "calm_false_alarms": 0,
+    "newcat_fwd_fires": 393,
+    "storm_false_mints": 0,
+    "storm_bwd_fires": 395,
+    "checksum": 1710240
+  },
+  "verilog_cusum_2000ticks": {
+    "ticks": 2000,
+    "toggle_off_violations": 0,
+    "calm_false_alarms": 0,
+    "newcat_fwd_fires": 393,
+    "storm_false_mints": 0,
+    "storm_bwd_fires": 395,
+    "checksum": 1710240
+  },
+  "verilog_vs_python_exact_parity": true,
+  "yosys_synthesis": {
+    "module": "flea_traffic_shock_cusum",
+    "clock_cycles": 1,
+    "flip_flops": 10,
+    "cmos2_flip_flops": 10,
+    "hardware_multipliers": 0,
+    "ice40_SB_LUT4": 80,
+    "ice40_SB_CARRY": 29,
+    "cmos2_comb_gates": 253,
+    "cmos2_comb_by_type": {
+      "$_NAND_": 119,
+      "$_NOR_": 83,
+      "$_NOT_": 51
+    }
+  },
+  "G1_lwr_godunov_shockwaves": {
+    "backward_jam_shock": {
+      "s_rankine_hugoniot_theory": -0.29167,
+      "s_godunov_measured": -0.29511,
+      "abs_err": 0.00344,
+      "propagates_upstream_negative": true
+    },
+    "forward_category_front": {
+      "s_rankine_hugoniot_theory": 1.0,
+      "s_godunov_measured": 1.0,
+      "abs_err": 0.0,
+      "propagates_downstream_positive": true
+    },
+    "standby_onramp_metering_vs_starvation": {
+      "nominal_input_flow": 0.3,
+      "bottleneck_cap": 0.1,
+      "downstream_steady_flow_no_standby": 0.1,
+      "downstream_steady_flow_with_standby": 0.3,
+      "flow_recovery_pct": 100.0
+    }
+  },
+  "G2_G3_cascade_feedforward_and_antidust": {
+    "pipeline_latency_tau": 12,
+    "new_pen_warmup_ticks": 10,
+    "cat_b_entry_stage0_tick": 500,
+    "cat_b_arrival_stage3_tick": 512,
+    "feed_forward_shock": {
+      "stage0_cusum_trigger_tick": 505,
+      "pen_ready_tick": 515,
+      "stage3_cold_start_stall_ticks": 3,
+      "mean_pile_entropy_bpb": 3.297
+    },
+    "reactive_commit_head_baseline": {
+      "stage3_cusum_trigger_tick": 517,
+      "pen_ready_tick": 527,
+      "stage3_cold_start_stall_ticks": 15
+    },
+    "cold_start_stall_reduction_x": 5.0,
+    "adversarial_white_noise_storm": {
+      "storm_ticks": 400,
+      "mean_pile_entropy_bpb": 7.178,
+      "naive_no_antidust_bogus_categories_minted": 37,
+      "belnap_triage_bogus_categories_minted": 0,
+      "belnap_triage_backward_brake_ticks": 397,
+      "nogood_escapes": 0
+    }
+  },
+  "G4_honest_slow_drift_masking_wall": {
+    "n_trials": 200,
+    "calm_p_ng": 0.05,
+    "slow_drift_p_ng": 0.18,
+    "mean_bp_rate_under_slow_drift_S4": 0.0064,
+    "bp_only_cusum_detection_rate": 0.0,
+    "mean_standby_duty_calm": 0.1834,
+    "mean_standby_duty_slow_drift": 0.5453,
+    "standby_duty_sensor_detection_rate": 1.0,
+    "standby_duty_calm_false_alarm_rate": 0.0,
+    "engineering_lesson": "Large standby buffers (S=4) mask slow category drift (p_ng=0.18) from backpressure_alert (0% CUSUM trip); pairing backpressure CUSUM (sudden shock) with standby_engaged duty-cycle monitoring (ramp-meter pressure: 18.5% -> 54.8%) catches both fast shocks and slow drift."
+  },
+  "gates": {
+    "G0_verilog_cusum_2000tick_parity_and_0mul_10ff_synth": true,
+    "G1_lwr_rankine_hugoniot_bwd_and_fwd_plus_onramp_metering": true,
+    "G2_feedforward_early_warning_cuts_coldstart_stall_3x": true,
+    "G3_antidust_blocks_white_noise_category_dos": true,
+    "G4_honest_slow_drift_wall_caught_by_standby_duty_sensor": true,
+    "all_5_gates_pass": true
+  }
+}
