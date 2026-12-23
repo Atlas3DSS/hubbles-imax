@@ -49,6 +49,9 @@ The storage industry explored physical holographic and glass volumetric media ag
    - **2024–2026 Activation-Space Geometry:** *Head-Masked Nullspace Steering (HMNS)*, *NullSteer*, *Angular Steering* (norm-independent activation rotation), and spread-spectrum/ECC latent memory proposals (*HDRAM* / hypertokens).
 3. **Multi-Chart Manifold Atlas Compression:**
    - **Schonsheck, Chen & Lai (2019)**, *"Chart Auto-Encoders for Manifold Structured Data"*: Parameterizes latent spaces as overlapping local coordinate charts with transition maps to beat flat single-chart autoencoders on non-Euclidean topologies.
+4. **Next-Embedding Prediction & Bridge/Procedural Diffusion:**
+   - **Sihan Xu / SixAILab (2026)**, ***LeT: Large Embedding Transformer*** (`SihanXU/let`, core Apache-2.0; note bundled `RAEv2` encoder/decoder is **`CC BY-NC 4.0`** and must be excluded from Apache-2.0 builds): Predicts next continuous unit-sphere embeddings across modalities using a `$K$`-component von Mises–Fisher (`vMF`) directional mixture (**Fisher 1953**; **Bishop 1994**; **Banerjee et al. 2005**) with decoupled external readouts.
+   - **Schrödinger (1931)**, **Doob (1957)**, **Anderson (1982)**, **Meng et al. (2022)** (*SDEdit*), and **Lipman et al. (2023)** (*Flow Matching*) paired with classical procedural graphics (**Turing 1952**, **Ricci 1973**, **Cook & Torrance 1982**, **Perlin 1985**, **Kajiya 1986**, **Ulichney 1987**, **Hart 1996**, **Worley 1996**): Residual/bridge diffusion over deterministic procedural scaffolds so neural capacity focuses strictly on organic high-entropy residuals rather than re-learning exact 3D geometry.
 
 ---
 

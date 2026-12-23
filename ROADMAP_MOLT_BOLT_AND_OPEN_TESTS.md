@@ -12,8 +12,12 @@
   3. Measure whether `k`-dim lane reservation hurts base `bpb` more than moving-projector routing saves (net MDL check).
 
 ## Stage 2 — Primal-Dual Stereo Mirrors on Real Audio & Visual Codecs
-- **Hypothesis:** Running two tiny concurrent projectors (**Primal Local Spatial/Time Cube Map** + **Dual Spectral/Holographic Phase-Plane Mirror**) off one shared `12M–24M` frozen trunk (`< 2%` extra compute) catches both localized transient/hole defects and 2D Nyquist periodic grids (`z_4fold`, `z_axial`) better than either branch alone.
-- **Target Integration:** Clean-room Apache-2.0 Phase-Plane + `(x, x_dot)` Audio VAE (44.1 kHz, zero speech-band truncation, `<= 5%` band erasure, `>= 15x` Violin/Horn separation) and real ICC print-profile CMYK `33^3`/`65^3` gradient LUT compression.
+- **Stage 2A (Audio — Clean-Room Phase-Plane VAE):** Running two tiny concurrent projectors (**Primal Local Spatial/Time Cube Map** + **Dual Spectral/Holographic Phase-Plane Mirror**) off one shared `12M–24M` frozen trunk (`< 2%` extra compute) catches both localized transient/hole defects and 2D Nyquist periodic grids (`z_4fold`, `z_axial`) better than either branch alone. Target: Apache-2.0 Phase-Plane + `(x, x_dot)` Audio VAE (44.1 kHz, zero speech-band truncation, `<= 5%` band erasure, `>= 15x` Violin/Horn separation) and real ICC print-profile CMYK `33^3`/`65^3` gradient LUT compression.
+- **Stage 2B (Vision / Concepts — Nested Concept Cube-Map + Procedural Bridge DiT):** Pair a compact Apache-2.0 dense concept core (`~100M–300M`, either clean-room trained or distilled strictly from Apache-2.0/MIT teachers — **never `CC BY-NC` such as `RAEv2`**) with:
+  1. **On-the-fly procedural pixel-space scaffold** (`Ricci 1973` / `Hart 1996` SDFs, `Cook–Torrance 1982` BRDF, `Perlin 1985` / `Ulichney 1987` blue/Gabor noise) locking exact spatial layout;
+  2. **Nested Local-Context Projector** (`1–32 KB` Plato's Projector / `Löwdin 1950` symmetric orthogonalization inside `P_global`, isolated via `exp01` Givens / `Sep-RMSNorm`);
+  3. **Spatially varying `2-bit` Belnap residual bridge** (`4–8` Schrödinger-Bridge / Flow-Matching steps injecting literal noise strictly on organic texture zones, low noise on locked geometry) + `0.82 KB` INT4 `.ngflea` negative pruning + `W10-22E v2.1` native-1x residual lattice gate;
+  4. **Optional Apache-2.0 `LeT` `vMF` `MixtureHead` fallback** (`Fisher 1953`; `Banerjee 2005`; `SihanXU/let` core only, excluding `CC BY-NC` `RAEv2`) using nogood-masked spherical mixtures after 2 pre-connection rejections.
 
 ## Stage 3 — Tempered-Glass Cut-and-Project Addressing + Exact Ledger Recall
 - **Hypothesis:** Seeding an `O(1)`-byte lattice defect (`A2` hex / cut-and-project window) strictly inside the Bolt-isolated `S_jungle` lane produces deterministic `O(1)` tile addresses for `N-gram` / `Verified Ledger` lookup on expansion **while keeping `S_flat` pixel/audio Nyquist lattice metrics clean (`0.0` bleed)**.
