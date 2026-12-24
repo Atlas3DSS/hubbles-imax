@@ -26,12 +26,10 @@ R_TAN = 4
 EPS_TOL = 0.05  # strict guaranteed L2 decompression tolerance (Zero-Miss!)
 
 
-def rand_orthonormal(rng, n, m):
-    A = rng.standard_normal((n, m))
-    Q, R = np.linalg.qr(A)
-    s = np.sign(np.diag(R))
-    s[s == 0] = 1.0
-    return Q * s
+try:
+    from experiments._common import rand_orthonormal
+except ImportError:
+    from _common import rand_orthonormal
 
 
 def empirical_entropy_bits(int_arr):

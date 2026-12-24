@@ -29,12 +29,10 @@ N_TRIALS = 2000
 N_KEYS = 4
 
 
-def rand_orthonormal(rng, n, m):
-    A = rng.standard_normal((n, m))
-    Q, R = np.linalg.qr(A)
-    signs = np.sign(np.diag(R))
-    signs[signs == 0] = 1.0
-    return Q * signs
+try:
+    from experiments._common import rand_orthonormal
+except ImportError:
+    from _common import rand_orthonormal
 
 
 def rms_norm(x, eps=1e-6):

@@ -30,12 +30,10 @@ OP_BOUNCE = 2     # (0,1) FALSE: elastic reflection off known nogood slab
 OP_BLIND_PROBE = 3  # (0,0) NEITHER: foveal blind spot -> throw 1-bit oracle dart!
 
 
-def rand_orthonormal(rng, n, m):
-    A = rng.standard_normal((n, m))
-    Q, R = np.linalg.qr(A)
-    signs = np.sign(np.diag(R))
-    signs[signs == 0] = 1.0
-    return Q * signs
+try:
+    from experiments._common import rand_orthonormal
+except ImportError:
+    from _common import rand_orthonormal
 
 
 class DenseCubeMap:

@@ -1,0 +1,2033 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "hubbles-imax",
+  "certifies_zero_unknowns": false,
+  "toggle_off_delta": 0.0,
+  "status": "PUSHED_DOWN",
+  "baseline_commit_t1": "3a318c1",
+  "substrate_tier_counts": {
+    "T0_VL_EXACT": 2,
+    "T1_NGRAM_LUT": 7,
+    "T2_LOW_LEVEL_KERNEL": 212,
+    "T3_MINIMAL_NEURAL_RESIDUAL": 0
+  },
+  "modules": [
+    {
+      "path": "experiments/_common.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 2,
+      "symbols": [
+        {
+          "name": "collect_host_env",
+          "kind": "function",
+          "line": 12,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "rand_orthonormal",
+          "kind": "function",
+          "line": 46,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp01_subspace_multiplexing_and_rmsnorm.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 10,
+      "symbols": [
+        {
+          "name": "rms_norm",
+          "kind": "function",
+          "line": 38,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sep_rms_norm",
+          "kind": "function",
+          "line": 43,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "givens_block_rotation",
+          "kind": "function",
+          "line": 52,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "auroc_binary",
+          "kind": "function",
+          "line": 64,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "ridge_multiclass_acc",
+          "kind": "function",
+          "line": 86,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "ridge_binary_auroc",
+          "kind": "function",
+          "line": 97,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "silu",
+          "kind": "function",
+          "line": 108,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 112,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "eval_rmsnorm",
+          "kind": "function",
+          "line": 212,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_loops",
+          "kind": "function",
+          "line": 278,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp02_novelty_visor_and_1bit_darts.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 14,
+      "symbols": [
+        {
+          "name": "DenseCubeMap",
+          "kind": "class",
+          "line": 39,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "__init__",
+          "kind": "function",
+          "line": 41,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sample_interior",
+          "kind": "function",
+          "line": 58,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "check_known_support",
+          "kind": "function",
+          "line": 70,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "NogoodVisionVisor",
+          "kind": "class",
+          "line": 90,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "__init__",
+          "kind": "function",
+          "line": 98,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "add_seam_cut",
+          "kind": "function",
+          "line": 105,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "extend_cliff_slab_monotonic",
+          "kind": "function",
+          "line": 109,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "promote_unicorn_chart",
+          "kind": "function",
+          "line": 131,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "inspect",
+          "kind": "function",
+          "line": 138,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 175,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "sim_uniform_random",
+          "kind": "function",
+          "line": 307,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sim_distance_only",
+          "kind": "function",
+          "line": 351,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sim_nogood_vision",
+          "kind": "function",
+          "line": 390,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp03_frangible_cubemap_mdl_codec.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "empirical_entropy_bits",
+          "kind": "function",
+          "line": 35,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "quantize_and_measure_bits",
+          "kind": "function",
+          "line": 48,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "fit_tangent_chart",
+          "kind": "function",
+          "line": 130,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "split_face_mitosis",
+          "kind": "function",
+          "line": 138,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sheaf_fission_split",
+          "kind": "function",
+          "line": 166,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 188,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp04_plinko_cascade_and_cmyk_bitmask.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "run_plinko_query",
+          "kind": "function",
+          "line": 31,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "score_interval",
+          "kind": "function",
+          "line": 53,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_cmyk_prebaked_bitmask_demo",
+          "kind": "function",
+          "line": 124,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "true_cmyk_with_gcr_and_tac",
+          "kind": "function",
+          "line": 137,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_lut",
+          "kind": "function",
+          "line": 158,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "eval_trilinear",
+          "kind": "function",
+          "line": 164,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 279,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp05_counterflow_nogood_relay.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 7,
+      "symbols": [
+        {
+          "name": "build_k_regular_layered_graph",
+          "kind": "function",
+          "line": 35,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_hex_maze",
+          "kind": "function",
+          "line": 88,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "simulate_4runner_hex",
+          "kind": "function",
+          "line": 133,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "eval_degree_fanout_and_corridor",
+          "kind": "function",
+          "line": 232,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "eval_detection_lag_law",
+          "kind": "function",
+          "line": 261,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 313,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "agg",
+          "kind": "function",
+          "line": 340,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp06_holographic_visor_relay_l1_l2.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 15,
+      "symbols": [
+        {
+          "name": "hadamard16",
+          "kind": "function",
+          "line": 37,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "rms_norm_1d",
+          "kind": "function",
+          "line": 44,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_hex_maze",
+          "kind": "function",
+          "line": 48,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "HolographicL1Carrier",
+          "kind": "class",
+          "line": 90,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "__init__",
+          "kind": "function",
+          "line": 98,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "_sig_from_bits",
+          "kind": "function",
+          "line": 128,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "_assemble",
+          "kind": "function",
+          "line": 132,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "_refresh_state",
+          "kind": "function",
+          "line": 135,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "write_nogood_baton",
+          "kind": "function",
+          "line": 142,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "read_is_nogood_via_downcast",
+          "kind": "function",
+          "line": 169,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_polarity0_relay",
+          "kind": "function",
+          "line": 196,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_polarity1_inverted_frontier_hunt",
+          "kind": "function",
+          "line": 292,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "dist_to_uncharted",
+          "kind": "function",
+          "line": 313,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 385,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "summarize",
+          "kind": "function",
+          "line": 413,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp07_dosa_knee_dials_belnap.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "score_full_multihead",
+          "kind": "function",
+          "line": 32,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_benchmark_instance",
+          "kind": "function",
+          "line": 39,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "eval_4_presets",
+          "kind": "function",
+          "line": 88,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "certified_upper_bound_1scan",
+          "kind": "function",
+          "line": 123,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "pack",
+          "kind": "function",
+          "line": 195,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 218,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp08_miniature_flea_imax_rtl_sim.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 3,
+      "symbols": [
+        {
+          "name": "python_ref_checksum_160k",
+          "kind": "function",
+          "line": 38,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_yosys_json",
+          "kind": "function",
+          "line": 59,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 73,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp09_flea_zero_mul_byte_predictor.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 4,
+      "symbols": [
+        {
+          "name": "audit_zero_mul_binary",
+          "kind": "function",
+          "line": 44,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_stdlib_baselines",
+          "kind": "function",
+          "line": 70,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "generate_synth_bytes_matching_c99",
+          "kind": "function",
+          "line": 88,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 133,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp10_flea_image_visual.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "build_flea_test_scene",
+          "kind": "function",
+          "line": 44,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "fit_bilinear_plane",
+          "kind": "function",
+          "line": 119,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "fit_sheaf_fission_crack",
+          "kind": "function",
+          "line": 137,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_frangible_flea_image_codec",
+          "kind": "function",
+          "line": 182,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "solve_tile",
+          "kind": "function",
+          "line": 199,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "solve_tile_pure",
+          "kind": "function",
+          "line": 282,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "flat_dense_svd_matched_bytes",
+          "kind": "function",
+          "line": 374,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "psnr_db",
+          "kind": "function",
+          "line": 390,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_zeromul_lossless_image_codec",
+          "kind": "function",
+          "line": 401,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "render_gallery_png",
+          "kind": "function",
+          "line": 443,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 512,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp11_flea_photo_monkey_benchmark.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "loco_i_zeromul_residual",
+          "kind": "function",
+          "line": 37,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "match_jpeg_to_target_bytes",
+          "kind": "function",
+          "line": 57,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_zeromul_lossless_loco",
+          "kind": "function",
+          "line": 74,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "render_monkey_gallery",
+          "kind": "function",
+          "line": 115,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 177,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp12_flea_hybrid_wht_and_reverse_gen.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 12,
+      "symbols": [
+        {
+          "name": "hadamard8_matrix",
+          "kind": "function",
+          "line": 40,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "rgb_to_ycocg_r",
+          "kind": "function",
+          "line": 54,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "ycocg_r_to_rgb",
+          "kind": "function",
+          "line": 66,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "wht8_2d_forward",
+          "kind": "function",
+          "line": 78,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "wht8_2d_inverse",
+          "kind": "function",
+          "line": 89,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "compress_bytes_with_exp09_zeromul",
+          "kind": "function",
+          "line": 98,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "build_zigzag_order_8x8",
+          "kind": "function",
+          "line": 125,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "encode_wht_2bit_residual",
+          "kind": "function",
+          "line": 143,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "synthesize_reverse_flea_fur",
+          "kind": "function",
+          "line": 216,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "render_gallery",
+          "kind": "function",
+          "line": 272,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 324,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "hf_std",
+          "kind": "function",
+          "line": 366,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp13_constrained_grammar_5tuple_tetrachromat.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "test_g0_tetrachromat_h4_and_metamers",
+          "kind": "function",
+          "line": 43,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_grammar_graph",
+          "kind": "function",
+          "line": 86,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "bits_to_list",
+          "kind": "function",
+          "line": 121,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g1_bracket_comparison",
+          "kind": "function",
+          "line": 125,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "legal_5tuple_solutions",
+          "kind": "function",
+          "line": 196,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "run_g2_monkey_tetrachromat_inpaint",
+          "kind": "function",
+          "line": 287,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "best_patch_shift",
+          "kind": "function",
+          "line": 356,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "hole_psnr",
+          "kind": "function",
+          "line": 444,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "green_bleed_err",
+          "kind": "function",
+          "line": 450,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "synth_verilog_bracket_module",
+          "kind": "function",
+          "line": 514,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 544,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp14_deartifact_cdf53_lifting_and_seam_heal.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 12,
+      "symbols": [
+        {
+          "name": "cdf53_1d_fwd",
+          "kind": "function",
+          "line": 47,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "cdf53_1d_inv",
+          "kind": "function",
+          "line": 60,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "cdf53_2d_fwd_multiscale",
+          "kind": "function",
+          "line": 72,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "cdf53_2d_inv_multiscale",
+          "kind": "function",
+          "line": 95,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "blockiness_8px_ratio",
+          "kind": "function",
+          "line": 105,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "deblock_scaffold_zeromul",
+          "kind": "function",
+          "line": 123,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "encode_cdf53_2bit_residual",
+          "kind": "function",
+          "line": 164,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "quantize_band",
+          "kind": "function",
+          "line": 184,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "synthesize_smooth_reverse_fur_cdf53",
+          "kind": "function",
+          "line": 241,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_healed_exp13_monkey_gaps",
+          "kind": "function",
+          "line": 300,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "render_before_after_gallery",
+          "kind": "function",
+          "line": 415,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 463,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp15_reflecting_belnap_multimodal_bridge.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "exact_doob_score_gmm",
+          "kind": "function",
+          "line": 42,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "reflect_outside_circle",
+          "kind": "function",
+          "line": 66,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "simulate_bridge",
+          "kind": "function",
+          "line": 89,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "simulate_bridge_from_t",
+          "kind": "function",
+          "line": 170,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g2_appendix_e_alignment_sweep",
+          "kind": "function",
+          "line": 203,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "run_g3_bidirectional_i2t_grammar_snap",
+          "kind": "function",
+          "line": 245,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g4_honest_disconnected_barrier_wall",
+          "kind": "function",
+          "line": 318,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "render_bridge_gallery",
+          "kind": "function",
+          "line": 359,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "setup_2d",
+          "kind": "function",
+          "line": 371,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 481,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "strip_arrays",
+          "kind": "function",
+          "line": 515,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp16_cattle_chute_prefill_sieve.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 6,
+      "symbols": [
+        {
+          "name": "python_ref_sieve_checksum",
+          "kind": "function",
+          "line": 43,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_rtl_and_yosys",
+          "kind": "function",
+          "line": 62,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "run_erlang_constant_flow_sweep",
+          "kind": "function",
+          "line": 110,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_fibonacci_8_5_3_1_cascade",
+          "kind": "function",
+          "line": 145,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_causal_order_safety_test",
+          "kind": "function",
+          "line": 182,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 205,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp17_lwr_traffic_shockwave_and_cusum.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "py_sim_traffic_cusum_2000",
+          "kind": "function",
+          "line": 47,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_iverilog_cusum",
+          "kind": "function",
+          "line": 151,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "run_yosys_cusum",
+          "kind": "function",
+          "line": 190,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "parse_last_stat",
+          "kind": "function",
+          "line": 208,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "lwr_flux",
+          "kind": "function",
+          "line": 236,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "godunov_step",
+          "kind": "function",
+          "line": 240,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_lwr_shockwave_verification",
+          "kind": "function",
+          "line": 268,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "compute_pile_entropy_bpb",
+          "kind": "function",
+          "line": 363,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_cascade_shock_and_antidust",
+          "kind": "function",
+          "line": 372,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        },
+        {
+          "name": "run_slow_drift_masking_wall",
+          "kind": "function",
+          "line": 519,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 579,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp18_dicke_switch_differential_capture_trap.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 9,
+      "symbols": [
+        {
+          "name": "dicke_rc_step",
+          "kind": "function",
+          "line": 49,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "py_sim_dicke_2400",
+          "kind": "function",
+          "line": 63,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_iverilog_dicke",
+          "kind": "function",
+          "line": 183,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "run_yosys_dicke",
+          "kind": "function",
+          "line": 223,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "parse_last",
+          "kind": "function",
+          "line": 241,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_dicke_vs_baselines",
+          "kind": "function",
+          "line": 264,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_inverted_triangle_funnel",
+          "kind": "function",
+          "line": 352,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_dicke_alias_wall_and_lfsr_fix",
+          "kind": "function",
+          "line": 393,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 461,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp19_collapsible_cube_belnap_tlpq_unfolder.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 11,
+      "symbols": [
+        {
+          "name": "py_tlpq_unfolder_step",
+          "kind": "function",
+          "line": 47,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "py_sim_unfolder_2000",
+          "kind": "function",
+          "line": 96,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_iverilog_unfolder",
+          "kind": "function",
+          "line": 184,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "run_yosys_unfolder",
+          "kind": "function",
+          "line": 223,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "parse_last",
+          "kind": "function",
+          "line": 241,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_collapsible_6face_cube",
+          "kind": "function",
+          "line": 264,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_collapsible_cube_and_tlpq_pareto",
+          "kind": "function",
+          "line": 292,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_tlpq_jitter_thrash_test",
+          "kind": "function",
+          "line": 422,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_chart_handoff_seam_test",
+          "kind": "function",
+          "line": 467,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "tangent_proj",
+          "kind": "function",
+          "line": 474,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 512,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp20_sorter_b_85321_exit_chute.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "PUSHED_DOWN",
+      "symbol_count": 10,
+      "symbols": [
+        {
+          "name": "compile_exp09_sorter_a",
+          "kind": "function",
+          "line": 59,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "run_exp09_c99",
+          "kind": "function",
+          "line": 73,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "pack_3bit_pen_ids",
+          "kind": "function",
+          "line": 94,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "unpack_3bit_pen_ids",
+          "kind": "function",
+          "line": 111,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "classify_unit_8pen",
+          "kind": "function",
+          "line": 130,
+          "tier": "T1_NGRAM_LUT",
+          "substrate": "Finite LUT / bitmask / context-table state machine"
+        },
+        {
+          "name": "byte_tangent_profile",
+          "kind": "function",
+          "line": 174,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sorter_b_85321_forward_and_inverse",
+          "kind": "function",
+          "line": 182,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "build_interleaved_8regime_corpus",
+          "kind": "function",
+          "line": 300,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "evaluate_corpus",
+          "kind": "function",
+          "line": 359,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 432,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Deterministic figure/PNG rendering helper"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "experiments/exp21_pluto_charon_cartographer_drafter_dyad.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 14,
+      "symbols": [
+        {
+          "name": "popcnt8",
+          "kind": "function",
+          "line": 73,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_python_variant_a_2000ticks",
+          "kind": "function",
+          "line": 80,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_python_variant_b_2000ticks",
+          "kind": "function",
+          "line": 234,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "synth_module_yosys",
+          "kind": "function",
+          "line": 445,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "parse_last_stat",
+          "kind": "function",
+          "line": 461,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_icarus_both",
+          "kind": "function",
+          "line": 492,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "VLPrimitive",
+          "kind": "class",
+          "line": 560,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "sha256",
+          "kind": "function",
+          "line": 571,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "differential_dicke_template_verify",
+          "kind": "function",
+          "line": 591,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g1_g2_vl_drafter_and_dicke",
+          "kind": "function",
+          "line": 629,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g3_fading_scaffold_workload",
+          "kind": "function",
+          "line": 662,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g4_honest_tie_and_seal_wall",
+          "kind": "function",
+          "line": 694,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "run_g5_assume_both_false_walls",
+          "kind": "function",
+          "line": 712,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 774,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "verify_hubbles_imax.py",
+      "language": "python",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "symbol_count": 5,
+      "symbols": [
+        {
+          "name": "sha256_file",
+          "kind": "function",
+          "line": 49,
+          "tier": "T0_VL_EXACT",
+          "substrate": "Exact SHA-256 cryptographic digest ledger verifier"
+        },
+        {
+          "name": "verify_hygiene",
+          "kind": "function",
+          "line": 57,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        },
+        {
+          "name": "verify_results",
+          "kind": "function",
+          "line": 74,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "C99 / Verilog RTL compilation, simulation, and synthesis harness"
+        },
+        {
+          "name": "verify_strict_sums",
+          "kind": "function",
+          "line": 253,
+          "tier": "T0_VL_EXACT",
+          "substrate": "Exact SHA-256 cryptographic digest ledger verifier"
+        },
+        {
+          "name": "main",
+          "kind": "function",
+          "line": 280,
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Pure Python stdlib / vectorized NumPy numerical kernel (0 neural layers)"
+        }
+      ],
+      "kill_predicate": "verify_hubbles_imax.py --strict-sums fails or any gate flips False."
+    },
+    {
+      "path": "rtl/flea_bracket_2pot.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 58,
+      "symbols": [
+        {
+          "name": "flea_bracket_2pot",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_byte_predictor.h",
+      "language": "c99_header",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 723,
+      "symbols": [
+        {
+          "name": "flea_byte_predictor",
+          "kind": "c99_header",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_cartographer_drafter_dyad.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 198,
+      "symbols": [
+        {
+          "name": "flea_cartographer_drafter_dyad",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_cattle_chute_sieve.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 65,
+      "symbols": [
+        {
+          "name": "flea_cattle_chute_sieve",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_dicke_capture_trap.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 102,
+      "symbols": [
+        {
+          "name": "flea_dicke_capture_trap",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_imax_core.h",
+      "language": "c99_header",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 267,
+      "symbols": [
+        {
+          "name": "flea_imax_core",
+          "kind": "c99_header",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_imax_core.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 263,
+      "symbols": [
+        {
+          "name": "flea_imax_core",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_pluto_charon_dyad.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 144,
+      "symbols": [
+        {
+          "name": "flea_pluto_charon_dyad",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_tlpq_belnap_unfolder.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 117,
+      "symbols": [
+        {
+          "name": "flea_tlpq_belnap_unfolder",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/flea_traffic_shock_cusum.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 83,
+      "symbols": [
+        {
+          "name": "flea_traffic_shock_cusum",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_cartographer_drafter_dyad.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 200,
+      "symbols": [
+        {
+          "name": "tb_flea_cartographer_drafter_dyad",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_cattle_chute_sieve.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 110,
+      "symbols": [
+        {
+          "name": "tb_flea_cattle_chute_sieve",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_dicke_capture_trap.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 186,
+      "symbols": [
+        {
+          "name": "tb_flea_dicke_capture_trap",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_imax_core.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 294,
+      "symbols": [
+        {
+          "name": "tb_flea_imax_core",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_pluto_charon_dyad.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 173,
+      "symbols": [
+        {
+          "name": "tb_flea_pluto_charon_dyad",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_tlpq_belnap_unfolder.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 168,
+      "symbols": [
+        {
+          "name": "tb_flea_tlpq_belnap_unfolder",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/tb_flea_traffic_shock_cusum.v",
+      "language": "verilog_rtl",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 156,
+      "symbols": [
+        {
+          "name": "tb_flea_traffic_shock_cusum",
+          "kind": "verilog_rtl",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/test_flea_byte_predictor_c99.c",
+      "language": "c99",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 386,
+      "symbols": [
+        {
+          "name": "test_flea_byte_predictor_c99",
+          "kind": "c99",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    },
+    {
+      "path": "rtl/test_flea_imax_c99.c",
+      "language": "c99",
+      "current_tier": "T2_LOW_LEVEL_KERNEL",
+      "target_tier": "T2_LOW_LEVEL_KERNEL",
+      "action": "ALREADY_MINIMAL_ATOMIC",
+      "loc": 165,
+      "symbols": [
+        {
+          "name": "test_flea_imax_c99",
+          "kind": "c99",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "substrate": "Zero-multiplier Verilog-2001 RTL / strict ISO C99 hardware-minimal kernel"
+        }
+      ],
+      "kill_predicate": "Any C99 vs NumPy vs Verilog bit-exact mismatch or non-zero hardware multiplier in Yosys/objdump kills commit."
+    }
+  ],
+  "executed_pushdowns": [
+    {
+      "id": "PD-HI-01",
+      "path": "experiments/_common.py + exp01/02/03/06/08/09/20",
+      "from_substrate": "Duplicated collect_host_env (3x29 LOC) and alpha-duplicated rand_orthonormal (4x6 LOC) across 7 scripts (4 exact dups, 5 alpha dups)",
+      "to_substrate": "Single T2 pure-stdlib collect_host_env + lazy-NumPy rand_orthonormal in experiments/_common.py (exp09 remains 0-NumPy)",
+      "measured_savings": {
+        "t1_exact_dup_funcs": 4,
+        "t2_exact_dup_funcs": 0,
+        "t1_alpha_dup_funcs": 5,
+        "t2_alpha_dup_funcs": 0,
+        "t1_raw_loc": 10700,
+        "t2_raw_loc": 10672,
+        "t1_raw_bytes": 490291,
+        "t2_raw_bytes": 488589,
+        "net_bytes_saved": 1702,
+        "duplicate_nontrivial_lines_eliminated": 70
+      },
+      "parity_proof": {
+        "all_7_scripts_import_and_parity_ok": true,
+        "exp09_zero_numpy_preserved": true,
+        "exp09_live_c99_zeromul_audit_pass": true,
+        "verify_hubbles_imax_21_of_21_pass": true
+      },
+      "kill_predicate": "Revert if any experiment gate fails, exp09 imports numpy, or verify_hubbles_imax.py --strict-sums fails."
+    }
+  ]
+}

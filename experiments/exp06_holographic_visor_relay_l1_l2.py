@@ -28,12 +28,10 @@ K_JUNGLE = 16
 N_TRIALS = 150
 
 
-def rand_orthonormal(rng, n, m):
-    A = rng.standard_normal((n, m))
-    Q, R = np.linalg.qr(A)
-    s = np.sign(np.diag(R))
-    s[s == 0] = 1.0
-    return Q * s
+try:
+    from experiments._common import rand_orthonormal
+except ImportError:
+    from _common import rand_orthonormal
 
 
 def hadamard16():
