@@ -1,14 +1,25 @@
 {
   "experiment": "exp08_miniature_flea_imax_rtl_sim",
   "certifies_zero_unknowns": false,
-  "wall_s": 9.683,
+  "wall_s": 9.869,
+  "host_environment": {
+    "cpu_model": "AMD Ryzen 9 5900XT 16-Core Processor",
+    "logical_cpus": 32,
+    "ram_total_gib": 62.69,
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3",
+    "gcc_version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "c99_compiler_flags": "-std=c99 -O3 -Wall -Wextra -Werror -pedantic",
+    "peak_rss_self_mib": 28.75,
+    "peak_rss_children_mib": 39.26
+  },
   "c99_compiler_flags": "-std=c99 -O3 -Wall -Wextra -Werror -pedantic",
   "c99_testbench_results": {
     "c99_pure_iso_pedantic": true,
     "hardware_multipliers_used": 0,
     "flip_flop_bits_total": 532,
     "dot_checksum_160k": 327648896,
-    "ns_per_16ch_downcast_c99": 151.16,
+    "ns_per_16ch_downcast_c99": 163.23,
     "G0_hadamard16_160k_exact": true,
     "G1_belnap_32case_truth_table_exact": true,
     "G2_l1_ring16_and_16_l2_evictions_exact": true,

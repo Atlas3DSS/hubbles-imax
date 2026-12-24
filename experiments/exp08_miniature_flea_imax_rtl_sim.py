@@ -13,7 +13,10 @@ All build/simulation temporaries live inside tempfile.TemporaryDirectory() -> ze
 certifies_zero_unknowns = false.
 """
 import json
+import os
+import platform
 import re
+import resource
 import shutil
 import subprocess
 import tempfile
@@ -24,6 +27,37 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 RTL_DIR = ROOT / "rtl"
 OUT_JSON = ROOT / "results" / "exp08_miniature_flea_imax_rtl_sim.json"
+
+
+def collect_host_env(c99_flags: str) -> dict:
+    cpu = platform.processor() or platform.machine()
+    try:
+        for ln in Path("/proc/cpuinfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("model name"):
+                cpu = ln.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    ram_gib = None
+    try:
+        for ln in Path("/proc/meminfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("MemTotal:"):
+                ram_gib = round(int(ln.split()[1]) / (1024.0 * 1024.0), 2)
+                break
+    except OSError:
+        pass
+    gcc_ver = subprocess.run(["gcc", "--version"], check=True, capture_output=True, text=True).stdout.splitlines()[0].strip()
+    return {
+        "cpu_model": cpu,
+        "logical_cpus": os.cpu_count(),
+        "ram_total_gib": ram_gib,
+        "os": platform.platform(),
+        "python_version": platform.python_version(),
+        "gcc_version": gcc_ver,
+        "c99_compiler_flags": c99_flags,
+        "peak_rss_self_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2),
+        "peak_rss_children_mib": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2),
+    }
 
 
 def python_ref_checksum_160k():
@@ -190,6 +224,7 @@ def main():
         "experiment": "exp08_miniature_flea_imax_rtl_sim",
         "certifies_zero_unknowns": False,
         "wall_s": round(time.perf_counter() - t0, 3),
+        "host_environment": collect_host_env("-std=c99 -O3 -Wall -Wextra -Werror -pedantic"),
         "c99_compiler_flags": "-std=c99 -O3 -Wall -Wextra -Werror -pedantic",
         "c99_testbench_results": c99_data,
         "python_numpy_checksum_160k": py_checksum,

@@ -19,7 +19,10 @@ import bz2
 import hashlib
 import json
 import lzma
+import os
+import platform
 import re
+import resource
 import shutil
 import subprocess
 import tempfile
@@ -30,6 +33,37 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RTL_DIR = ROOT / "rtl"
 DEFAULT_OUT = ROOT / "results" / "exp09_flea_zero_mul_byte_predictor.json"
+
+
+def collect_host_env(c99_flags: str) -> dict:
+    cpu = platform.processor() or platform.machine()
+    try:
+        for ln in Path("/proc/cpuinfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("model name"):
+                cpu = ln.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    ram_gib = None
+    try:
+        for ln in Path("/proc/meminfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("MemTotal:"):
+                ram_gib = round(int(ln.split()[1]) / (1024.0 * 1024.0), 2)
+                break
+    except OSError:
+        pass
+    gcc_ver = subprocess.run(["gcc", "--version"], check=True, capture_output=True, text=True).stdout.splitlines()[0].strip()
+    return {
+        "cpu_model": cpu,
+        "logical_cpus": os.cpu_count(),
+        "ram_total_gib": ram_gib,
+        "os": platform.platform(),
+        "python_version": platform.python_version(),
+        "gcc_version": gcc_ver,
+        "c99_compiler_flags": c99_flags,
+        "peak_rss_self_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2),
+        "peak_rss_children_mib": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2),
+    }
 
 
 def audit_zero_mul_binary(bin_path: Path):
@@ -205,6 +239,7 @@ def main():
         "experiment": "exp09_flea_zero_mul_byte_predictor",
         "certifies_zero_unknowns": False,
         "wall_s": round(time.perf_counter() - t0, 3),
+        "host_environment": collect_host_env("-std=c99 -O3 -Wall -Wextra -Werror -pedantic"),
         "input_label": input_label,
         "input_bytes": len(raw_bytes),
         "input_sha256": input_sha256,

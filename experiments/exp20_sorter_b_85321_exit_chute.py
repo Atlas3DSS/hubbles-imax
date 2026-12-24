@@ -30,6 +30,9 @@ import hashlib
 import json
 import lzma
 import math
+import os
+import platform
+import resource
 import subprocess
 import tempfile
 import time
@@ -42,6 +45,37 @@ ROOT = Path(__file__).resolve().parent.parent
 RTL_DIR = ROOT / "rtl"
 OUT_JSON = ROOT / "results" / "exp20_sorter_b_85321_exit_chute.json"
 DELIM = b"<page>"
+
+
+def collect_host_env(c99_flags: str) -> dict:
+    cpu = platform.processor() or platform.machine()
+    try:
+        for ln in Path("/proc/cpuinfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("model name"):
+                cpu = ln.split(":", 1)[1].strip()
+                break
+    except OSError:
+        pass
+    ram_gib = None
+    try:
+        for ln in Path("/proc/meminfo").read_text(errors="ignore").splitlines():
+            if ln.startswith("MemTotal:"):
+                ram_gib = round(int(ln.split()[1]) / (1024.0 * 1024.0), 2)
+                break
+    except OSError:
+        pass
+    gcc_ver = subprocess.run(["gcc", "--version"], check=True, capture_output=True, text=True).stdout.splitlines()[0].strip()
+    return {
+        "cpu_model": cpu,
+        "logical_cpus": os.cpu_count(),
+        "ram_total_gib": ram_gib,
+        "os": platform.platform(),
+        "python_version": platform.python_version(),
+        "gcc_version": gcc_ver,
+        "c99_compiler_flags": c99_flags,
+        "peak_rss_self_mib": round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 2),
+        "peak_rss_children_mib": round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024.0, 2),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -475,6 +509,7 @@ def main():
         "experiment": "exp20_sorter_b_85321_exit_chute",
         "certifies_zero_unknowns": False,
         "wall_s": wall_s,
+        "host_environment": collect_host_env("-std=c99 -O3 -Wall -Wextra -Werror -pedantic"),
         "deterministic_8regime_benchmark": synth_res,
         "external_enwik8_benchmark": enwik_res,
         "gates": {
